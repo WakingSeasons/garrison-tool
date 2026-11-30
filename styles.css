@@ -1075,21 +1075,20 @@ dialog{padding:0;border:1px solid #dbe6d4;border-radius:10px;color:var(--ink);bo
 
 .enemy-stats-subheading { margin: 10px 0 6px; font-size: 13px; }
 
-.enemy-stats-health, .enemy-stats-values {
+.enemy-stats-values {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
   margin: 0 0 10px;
 }
 
-.enemy-stats-health > div, .enemy-stats-values > div {
+.enemy-stats-values > div {
   padding: 8px;
   border: 1px solid #e0e8df;
   border-radius: 5px;
   background: #f6f8f5;
 }
 
-.enemy-stats-health > div { background: #edf5ef; }
 .enemy-stats-dialog dt { color: #586b61; font-size: 11px; }
 .enemy-stats-dialog dd {
   margin: 3px 0 0;
@@ -1105,6 +1104,46 @@ dialog{padding:0;border:1px solid #dbe6d4;border-radius:10px;color:var(--ink);bo
   line-height: 1.65;
   color: #5c5541;
 }
+
+.enemy-bounty-group {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid #dfe7dd;
+  border-radius: 7px;
+  background: #f5f8f4;
+}
+
+.enemy-bounty-group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #395446;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.enemy-bounty-group > p { margin: 5px 0 0; }
+.enemy-bounty-round { margin: 8px 0 3px; }
+.enemy-bounty-round h4 { margin: 0 0 5px; font-size: 12px; color: #586b61; }
+.enemy-bounty-card-name { display: block; font-size: 10px; color: #586b61; }
+
+.enemy-bounty-report {
+  padding-top: 5px;
+  border-top: 1px solid #e0e8df;
+}
+
+.enemy-bounty-options {
+  margin: 0 0 8px;
+}
+
+.enemy-bounty-options > div {
+  padding: 7px 0;
+  border-bottom: 1px solid #e5ebe4;
+  overflow-wrap: anywhere;
+}
+
+.enemy-bounty-options dt { font-size: 12px; font-weight: 650; }
+.enemy-bounty-options dd { font-size: 12px; line-height: 1.6; font-weight: 400; }
 
 .enemy-wave {
   margin: 14px 0;

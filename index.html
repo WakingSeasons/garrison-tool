@@ -7,7 +7,7 @@
   <meta name="description" content="明日方舟卫戍协议·规程玩家工具：按特质与联动检索干员，并排配队、管理本局 BAN 位，查询敌人、策略与装备，支持截图识别本局信息。">
   <title>卫戍协议·规程 · 盟约与阵容研究</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23212c32'/%3E%3Cpath d='M11 10h18L20 30Z' fill='%2376baa9'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=1.3.0">
+  <link rel="stylesheet" href="./styles.css?v=1.4.0">
   <link rel="stylesheet" href="./capture/page.css?v=1.1.0">
   <script src="./data.js" defer></script>
   <script src="./alliances.js" defer></script>
@@ -20,12 +20,13 @@
   <script src="./workspace.js?v=1.1.0" defer></script>
   <script src="./equipment.js" defer></script>
   <script src="./enemy-data.js?v=1.1.0" defer></script>
+  <script src="./bounty-data.js?v=1.4.0" defer></script>
   <script src="./boss-route-data.js?v=1.2.0" defer></script>
   <script src="./boss-routes.js?v=1.2.0" defer></script>
-  <script src="./enemy-stats-data.js?v=1.2.0" defer></script>
+  <script src="./enemy-stats-data.js?v=1.4.0" defer></script>
   <script src="./usage.js?v=1.3.1" data-goatcounter-site="garrison-tool" defer></script>
-  <script src="./enemy-stats.js?v=1.3.1" defer></script>
-  <script src="./enemies.js?v=1.2.0" defer></script>
+  <script src="./enemy-stats.js?v=1.4.0" defer></script>
+  <script src="./enemies.js?v=1.4.0" defer></script>
   <script src="./app.js?v=1.3.1" defer></script>
   <script src="./research.js" defer></script>
   <script src="./site-info.js?v=1.1.0" defer></script>
@@ -169,7 +170,7 @@
         </footer>
       </section>
       <section class="catalog-page" data-section-panel="enemies" aria-labelledby="enemy-report-title" hidden>
-        <div class="catalog-heading"><p class="eyebrow">ENEMY RECORDS</p><h2 id="enemy-report-title">敌方资料</h2><p>按 Boss 和特训类别查看敌人，点击头像或名字前往 PRTS。</p></div>
+        <div class="catalog-heading"><p class="eyebrow">ENEMY RECORDS</p><h2 id="enemy-report-title">敌方资料</h2><p>查看 Boss、特训和悬赏敌人，点击敌人名称前往 PRTS。</p></div>
         <div class="catalog-controls enemy-catalog-controls"><div class="enemy-category-options" role="group" aria-label="敌人分类"></div><span class="catalog-count" id="enemy-report-count" aria-live="polite"></span></div>
         <p id="enemy-session-review" class="session-review" hidden></p>
         <div class="catalog-results" id="enemy-report-results" tabindex="0" aria-label="敌方资料检索结果"></div>
@@ -270,7 +271,7 @@
     <div class="boss-route-sources">
       <a id="enemy-stats-prts" target="_blank" rel="noopener noreferrer">PRTS 机制与详情 ↗</a>
       <a id="enemy-stats-source" target="_blank" rel="noopener noreferrer">数值来源 ↗</a>
-      <a id="enemy-stats-calculation" href="https://github.com/sganggs/Stronghold-Protocol/tree/55f528e9fc4872388360ee85e13eca8594856204/data/versions/act3autochess-v3_1" target="_blank" rel="noopener noreferrer" hidden>社区面板配置 ↗</a>
+      <a id="enemy-stats-calculation" target="_blank" rel="noopener noreferrer" hidden>路标档案馆 · 出怪预览 ↗</a>
     </div>
   </dialog>
   <dialog id="relation-dialog" aria-labelledby="relation-title" aria-describedby="relation-description">
@@ -326,7 +327,7 @@
       <li>
         <span class="feature-number" aria-hidden="true">08</span>
         <h3>敌方资料</h3>
-        <p>在 Boss 卡片查看终极模拟的开场属性、多人血量和随行敌人。铳、鳍、矩兽可查看同盟全场巡逻路线。特训敌人可查基础属性与 PRTS 详情。</p>
+        <p>在 Boss 卡片查看终极模拟的共享生命池、开场属性和随行敌人。各敌人分类的悬赏按出现回合归档，包含对应作战属性。铳、鳍、矩兽可查看同盟全场巡逻路线。</p>
       </li>
       <li>
         <span class="feature-number" aria-hidden="true">09</span>
@@ -349,7 +350,11 @@
     </div>
     <ol class="release-history">
       <li>
-        <div class="release-heading"><h3>v1.3.1</h3><span class="release-latest">当前版本</span><time datetime="2026-11-19">2026-11-19</time></div>
+        <div class="release-heading"><h3>v1.4.0</h3><span class="release-latest">当前版本</span><time datetime="2026-11-30">2026-11-30</time></div>
+        <ul><li>敌方分类新增「悬赏」，按第 3、9、11 回合收录 80 张已记录的悬赏卡，配有敌人头像。</li><li>悬赏面板展示奖励和实际出战回合的属性。终极模拟领袖与随行敌人的属性改用路标档案馆口径。</li></ul>
+      </li>
+      <li>
+        <div class="release-heading"><h3>v1.3.1</h3><time datetime="2026-11-19">2026-11-19</time></div>
         <ul><li>接入网页访问和功能使用计数，包括套用本局信息、加入阵容和查看 Boss 波次。</li><li>在「特色介绍」中可以关闭此浏览器的后续统计。</li></ul>
       </li>
       <li>

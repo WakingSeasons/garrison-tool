@@ -12,8 +12,8 @@
   const source = document.getElementById('enemy-stats-source');
   const calculation = document.getElementById('enemy-stats-calculation');
   const seasonData = 'https://github.com/sganggs/Stronghold-Protocol/blob/55f528e9fc4872388360ee85e13eca8594856204/data/versions/act3autochess-v3_1/';
-  const leaderSource = 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录#敌方资料';
-  const hpFormula = 'https://github.com/sganggs/Stronghold-Protocol/blob/55f528e9fc4872388360ee85e13eca8594856204/server/match/gamedata.js#L168-L184';
+  const leaderSource = 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/敌方资料';
+  const bountySource = 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/机变阶段#机变阶段·敌人轮选';
   const clientLevels = 'https://github.com/Kengxxiao/ArknightsGameData/blob/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/levels/activities/act3autochess/level_';
   const spawnPreview = 'https://www.lubiao.wiki/tools/garrison-spawn-preview';
   const mainLabels = ['生命值', '攻击力', '防御力', '法术抗性', '基础攻击间隔', '移动速度'];
@@ -48,13 +48,61 @@
     return link;
   }
 
-  function report(values, extras = []) {
+  function report(values, labels) {
     return statList(
-      [...mainLabels, ...extras].flatMap((label, i) => values[i] == null
+      labels.flatMap((label, i) => values[i] == null
         ? []
         : [[label, number.format(values[i]) + (i === 4 ? ' 秒' : '')]]),
       'enemy-stats-values'
     );
+  }
+
+  function drawBounty() {
+    const { id, base, bounty, count, battles, draftRound, funds } = enemy;
+    const lastRound = draftRound + battles - 1;
+    const battleLabel = battles === 1 ? `第 ${draftRound} 回合作战` : `第 ${draftRound}～${lastRound} 回合各`;
+    const reward = funds ? `每个目标的击倒者获得 ${funds} 资金` : '无资金奖励';
+    const section = element('section', '', 'enemy-bounty-report');
+    const list = element('dl', '', 'enemy-bounty-options');
+    const row = element('div');
+    const condition = draftRound === 11 ? ' · 若出现悬赏' : '';
+    row.append(
+      element('dt', `${bounty} · 第 ${draftRound} 回合机变${condition}`),
+      element('dd', `${battleLabel}追加 ${count} 个 · ${reward}`)
+    );
+    list.append(row);
+    section.append(list);
+
+    const [hp, attack] = data.bountyBaseOverrides[id] ?? base;
+    const labels = [...mainLabels, '重量等级', '漏怪扣除目标生命', '攻速加成'];
+    for (let round = draftRound; round <= lastRound; round++) {
+      const [hpMultiplier, attackMultiplier, attackSpeedBonus, moveMultiplier] = data.terminalRounds[round];
+      const values = [...base, attackSpeedBonus];
+      values[0] = Math.round(hp * hpMultiplier);
+      values[1] = Math.round(attack * attackMultiplier);
+      values[5] *= moveMultiplier;
+      section.append(
+        element('h3', `第 ${round} 回合作战`, 'enemy-stats-subheading'),
+        report(values, labels)
+      );
+    }
+    content.replaceChildren(
+      element('p', '同盟终极模拟 · 按路标倍率换算', 'enemy-stats-caption'),
+      section
+    );
+    source.href = bountySource;
+    source.textContent = 'PRTS 悬赏说明 ↗';
+  }
+
+  function drawBase() {
+    const [level, ...values] = data.base[enemy.id];
+    content.replaceChildren(
+      element('p', '基础属性 · Lv.' + level, 'enemy-stats-caption'),
+      report(values, [...mainLabels, '重量等级', '漏怪扣除目标生命']),
+      element('p', '实战属性会随回合、难度和敌人机制变化。', 'enemy-stats-note')
+    );
+    source.href = seasonData + 'enemies.json';
+    source.textContent = '敌人基础配置 ↗';
   }
 
   function waveReport(wave) {
@@ -98,10 +146,11 @@
       nameCell.append(title, element('small', campNames[kind]));
       if (values) {
         const entries = waveLabels.map((label, i) => {
-          if (i === 0 && hpKind === 'hits') return ['击倒所需次数', number.format(values[i]) + ' 次'];
+          if (i === 0 && hpKind === 'hits') return ['路标生命字段', number.format(values[i])];
           return [label, number.format(values[i]) + (i === 4 ? ' 秒' : '')];
         });
         nameCell.append(statList(entries, 'enemy-wave-stats'));
+        if (hpKind === 'hits') nameCell.append(element('small', '按受击次数处理，实际击倒次数待核实。'));
       }
       row.insertCell().textContent = single ? '×' + single : '—';
       row.insertCell().textContent = pair ? '×' + pair : '—';
@@ -109,57 +158,52 @@
     const note = element('p', '数量按一个场地的模板统计。随机位的怪种和实际数量随本轮怪组变化。', 'enemy-stats-note');
     const sources = element('div', '', 'boss-route-sources');
     sources.append(
-      externalLink('路标档案馆 · 出怪预览 ↗', spawnPreview),
       externalLink('单人场配置 ↗', clientLevels + wave.template + '_s.json'),
       externalLink('双人场配置 ↗', clientLevels + wave.template + '.json')
     );
-    const caption = element('p', '终极模拟回合参考 · 社区推算，未实战核实。技能与形态加成另计。', 'enemy-wave-caption');
+    const caption = element('p', '属性按路标档案馆口径。数量按原关卡模板，技能与形态加成另计。', 'enemy-wave-caption');
     section.append(heading, caption, table, note, sources);
     return section;
   }
 
   function draw() {
-    const leader = data.leaders[enemy.id];
+    const leader = enemy.bounty ? null : data.leaders[enemy.id];
     controls.hidden = !leader?.hidden;
-    calculation.hidden = !leader;
+    calculation.hidden = !leader && !enemy.bounty;
+    if (enemy.bounty) {
+      drawBounty();
+      return;
+    }
     if (!leader) {
-      const [level, ...values] = data.base[enemy.id];
-      content.replaceChildren(
-        element('p', '基础属性 · Lv.' + level, 'enemy-stats-caption'),
-        report(values, ['重量等级', '漏怪扣除目标生命']),
-        element('p', '实战属性会随回合、难度和敌人机制变化。', 'enemy-stats-note')
-      );
-      source.href = seasonData + 'enemies.json';
-      source.textContent = '敌人基础配置 ↗';
+      drawBase();
       return;
     }
 
     const wave = leader[phase.value] ?? leader.normal;
-    const hp = wave.stats[0];
-    const note = element('p', '按开战时仍参战的人数计算，全队共享。', 'enemy-stats-note');
-    note.append(' ', externalLink('共享血量算法 ↗', hpFormula));
+    const labels = ['共享生命池', ...mainLabels.slice(1), '攻速加成'];
+    const values = [...wave.stats, data.terminalRounds[wave.round][2]];
     content.replaceChildren(
-      element('p', '终极模拟 · 单人开场参考 · 未实战核实', 'enemy-stats-caption'),
-      report(wave.stats),
-      element('h3', '多人共享血量 · 社区推算，未核实', 'enemy-stats-subheading'),
-      statList([2, 3, 4].map(players => [players + ' 人', number.format(hp * players / 10000) + ' 万']), 'enemy-stats-health'),
-      note,
+      element('p', `终极模拟 · 第 ${wave.round} 回合 · 路标档案馆`, 'enemy-stats-caption'),
+      report(values, labels),
+      element('p', '共享生命池按路标的波次配置显示，切换 1～4 人时为同一数值。', 'enemy-stats-note'),
       waveReport(wave)
     );
     source.href = leaderSource;
     source.textContent = 'PRTS 领袖血量表 ↗';
   }
 
+  calculation.href = spawnPreview;
   phase.addEventListener('change', draw);
   window.GARRISON_ENEMY_STAT_VIEW = {
     open(entry) {
       enemy = entry;
-      title.textContent = entry.name + (data.leaders[entry.id] ? ' · 波次属性' : ' · 属性');
+      const isLeader = !entry.bounty && data.leaders[entry.id];
+      title.textContent = entry.name + (isLeader ? ' · 波次属性' : ' · 属性');
       prts.href = 'https://prts.wiki/w/' + encodeURIComponent(entry.name);
       phase.value = 'normal';
       draw();
       dialog.showModal();
-      if (data.leaders[entry.id]) window.GARRISON_USAGE?.record('boss');
+      if (isLeader) window.GARRISON_USAGE?.record('boss');
     }
   };
 })();

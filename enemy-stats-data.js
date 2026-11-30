@@ -1,9 +1,10 @@
-/* Source: Stronghold-Protocol 55f528e9, act3autochess-v3_1.
+/* Terminal stats: 路标档案馆 https://www.lubiao.wiki/tools/garrison-spawn-preview
+ * 规程·序列I snapshot generated 2026-11-11 00:08 (DQTTtovG.js).
+ * Base stats and movement/interval: act3autochess-v3_1 enemy records.
  * Base rows: level, HP, attack, defense, RES, base attack interval, move speed, weight, goal-life cost.
- * Boss stats: mode blood value, opening attack, defense, RES, base attack interval, move speed.
- * Wave units: key, kind, solo-field count, pair-field count, wave stats (same order as Boss stats) and optional hit-count flag.
- * Wave stats apply stage overrides and round scales; the echo uses the hit-count rule in server/sim/content/bosses.js.
- * Slots hold the two template counts.
+ * Boss stats: shared HP, attack, defense, RES, base attack interval, move speed.
+ * Wave units: key, kind, solo-field count, pair-field count, stats and optional hit-based mechanic flag.
+ * Slots and single/pair counts use the separate client level templates.
  */
 window.GARRISON_ENEMY_STATS = {
   base: {
@@ -217,159 +218,182 @@ window.GARRISON_ENEMY_STATS = {
     "enemy_1424_lrboom": "恶尘源石虫",
     "enemy_1435_dsflys": "纤核漂游者"
   },
+  terminalRounds: {
+    // Round: [HP multiplier, ATK multiplier, attack speed bonus, move multiplier].
+    1: [1.2, 1.1, 10, 1],
+    2: [1.44, 1.21, 15, 1],
+    3: [1.44, 1.21, 15, 1.3],
+    4: [1.728, 1.331, 15, 1.3],
+    5: [2.2464, 1.331, 15, 1.3],
+    6: [2.69568, 1.4641, 15, 1.3],
+    7: [3.234816, 1.61051, 15, 1.3],
+    8: [3.8817792, 1.771561, 15, 1.3],
+    9: [4.852224, 1.771561, 15, 1.3],
+    10: [6.3078912, 1.771561, 15, 1.3],
+    11: [7.56946944, 1.9487171, 25, 1.3],
+    12: [9.840310272, 1.9487171, 25, 1.3],
+    13: [10.23392268288, 1.9487171, 30, 1.3],
+    14: [12.280707219456, 2.14358881, 30, 1.3],
+    15: [15.964919385293, 2.14358881, 30, 1.3],
+  },
+  bountyBaseOverrides: {
+    // HP and ATK when the preview uses a different base from the enemy record.
+    "enemy_10067_ftsjc": [13000, 800],
+    "enemy_1439_dslntf": [30000, 500],
+  },
   leaders: {
     "enemy_9013_acstmk": {
       "normal": {
-        stats: [3940000,1497.9497,1000,25,4,0.13],
+        stats: [3940000,1393,1000,25,4,0.13],
         round: 14, template: "act3autochess_h07_01",
         units: [
-          ["enemy_1006_shield_2","fixed",9,14,[78480.26,1382.7228,1000,0,2.6,0.975]]
+          ["enemy_1006_shield_2","fixed",9,14,[122807,1286,1000,0,2.6,0.975]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [6840000,1728.4035,1200,30,4,0.13],
+        stats: [6840000,1608,1200,30,4,0.13],
         round: 15, template: "act3autochess_h08_01",
         units: [
-          ["enemy_10027_vtsk","fixed",3,6,[235440.78,2350.62876,1800,5,5,0.65]],
-          ["enemy_9014_acstma","part",1,1,[1883526.24,691.3614,400,80,6,0.65]],
-          ["enemy_9015_acstmb","part",1,1,[1962006.5,806.5883,3500,10,8,0.65]]
+          ["enemy_10027_vtsk","fixed",3,6,[478948,2186,1800,5,5,0.65]],
+          ["enemy_9014_acstma","part",1,1,[3831581,643,400,80,6,0.65]],
+          ["enemy_9015_acstmb","part",1,1,[3991230,750,3500,10,8,0.65]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_9017_achunt": {
       "normal": {
-        stats: [2250000,1728.4035,1100,60,4.5,0.52],
+        stats: [2250000,1608,1100,60,4.5,0.52],
         round: 14, template: "act3autochess_h07_02",
         units: [
-          ["enemy_1430_lrrook","fixed",2,2,[470881.56,0,0,30,4,0.65]]
+          ["enemy_1430_lrrook","fixed",2,2,[1228071,0,0,30,4,0.65]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [5980000,1728.4035,1100,60,4.5,0.52],
+        stats: [5980000,1608,1100,60,4.5,0.52],
         round: 15, template: "act3autochess_h08_02",
         units: [
-          ["enemy_9018_actrpa","part",3,3,[19620065,1382.7228,1100,60,4.5,0.39]],
-          ["enemy_9007_acelem","fixed",2,2,[282528.936,1382.7228,200,40,1,0.65]]
+          ["enemy_9018_actrpa","part",3,3,[39912298,1286,1100,60,4.5,0.39]],
+          ["enemy_9007_acelem","fixed",2,2,[574737,1286,200,40,1,0.65]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_9021_acduml": {
       "normal": {
-        stats: [4200000,691.3614,700,50,3,1.3],
+        stats: [4200000,643,700,50,3,1.3],
         round: 14, template: "act3autochess_h07_03",
         units: [
-          ["enemy_1209_sfden_2","fixed",2,2,[141264.468,1613.1766,1050,20,3,0.91]],
-          ["enemy_9023_acdums","fixed",2,2,[43,460.9076,0,0,4,1.04],"hits"]
+          ["enemy_1209_sfden_2","fixed",2,2,[221053,1501,1050,20,3,0.91]],
+          ["enemy_9023_acdums","fixed",2,2,[123,429,0,0,4,1.04],"hits"]
         ],
         slots: {"NF":[22,22],"N":[22,22]}
       },
       "hidden": {
-        stats: [7220000,691.3614,700,50,3,1.3],
+        stats: [7220000,643,700,50,3,1.3],
         round: 15, template: "act3autochess_h08_03",
         units: [
-          ["enemy_9022_acdumm","part",1,1,[667082.21,276.54456,700,50,5,1.3]],
-          ["enemy_9023_acdums","fixed",2,0,[43,460.9076,0,0,4,1.04],"hits"],
-          ["enemy_9010_acpupp","fixed",2,2,[94176.312,2534.9918,300,40,5,0.65]],
-          ["enemy_9023_acdums","part",0,4,[43,460.9076,0,0,4,1.04],"hits"]
+          ["enemy_9022_acdumm","part",1,1,[1357018,257,700,50,5,1.3]],
+          ["enemy_9023_acdums","fixed",2,0,[160,429,0,0,4,1.04],"hits"],
+          ["enemy_9010_acpupp","fixed",2,2,[191579,2358,300,40,5,0.65]],
+          ["enemy_9023_acdums","part",0,4,[160,429,0,0,4,1.04],"hits"]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_1521_dslily": {
       "normal": {
-        stats: [4370000,1106.17824,500,40,3.5,0.13],
+        stats: [4370000,815,500,50,3.5,0.13],
         round: 14, template: "act3autochess_h07_04",
         units: [
-          ["enemy_1438_dspred","fixed",5,10,[103593.9432,2419.7649,660,45,3,1.3]]
+          ["enemy_1438_dspred","fixed",5,10,[162105,2251,660,45,3,1.3]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_9032_aclionk": {
       "normal": {
-        stats: [3700000,1889.72116,1030,20,8.2,0],
+        stats: [3700000,1758,1030,20,8.2,0],
         round: 14, template: "act3autochess_h07_06",
         units: [
-          ["enemy_10085_hllevi_2","fixed",2,2,[627842.08,0,50,30,1,0.52]]
+          ["enemy_10085_hllevi_2","fixed",2,2,[982457,0,50,30,1,0.52]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_9033_acdeer": {
       "normal": {
-        stats: [4040000,1497.9497,500,35,6,1.3],
+        stats: [4040000,1715,800,40,6,1.3],
         round: 14, template: "act3autochess_h07_07",
         units: [
-          ["enemy_1067_snslime","fixed",5,8,[25506.0845,691.3614,0,0,1.7,1.3]],
-          ["enemy_1081_sotisd","fixed",4,4,[117720.39,1613.1766,1300,60,3.8,0.91]]
+          ["enemy_1067_snslime","fixed",5,8,[39912,643,0,0,1.7,1.3]],
+          ["enemy_1081_sotisd","fixed",4,4,[184211,1501,1300,60,3.8,0.91]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_9029_acfnc": {
       "normal": {
-        stats: [3325000,1497.9497,600,30,10,1.3],
+        stats: [3325000,1393,600,30,10,1.3],
         round: 14, template: "act3autochess_h07_08",
         units: [
-          ["enemy_10196_ubba_2","fixed",3,6,[196200.65,1728.4035,1100,15,3,0.65]]
+          ["enemy_10196_ubba_2","fixed",3,6,[307018,1608,1100,15,3,0.65]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [5225000,1728.4035,600,30,10,1.3],
+        stats: [5225000,1608,600,30,10,1.3],
         round: 15, template: "act3autochess_h08_04",
         units: [
-          ["enemy_10196_ubba_2","fixed",3,6,[196200.65,1728.4035,1100,15,3,0.65]]
+          ["enemy_10196_ubba_2","fixed",3,6,[399123,1608,1100,15,3,0.65]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_9035_acspider": {
       "normal": {
-        stats: [4150000,1152.269,800,30,2.5,1.3],
+        stats: [4150000,1072,800,30,2.5,1.3],
         round: 14, template: "act3autochess_h07_09",
         units: [
-          ["enemy_1424_lrboom","fixed",4,4,[47088.156,691.3614,100,10,4,1.3]]
+          ["enemy_1424_lrboom","fixed",4,4,[73684,643,100,10,4,1.3]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [7885000,1152.269,800,30,2.5,1.3],
+        stats: [7885000,1072,800,30,2.5,1.3],
         round: 15, template: "act3autochess_h08_05",
         units: [
-          ["enemy_9040_accrit","fixed",3,6,[86328.286,2765.4456,400,20,4.5,0.91]]
+          ["enemy_9040_accrit","fixed",3,6,[175614,2572,400,20,4.5,0.91]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_9037_aceel": {
       "normal": {
-        stats: [2100000,1728.4035,600,30,5,1.04],
+        stats: [2100000,1608,600,30,5,1.04],
         round: 14, template: "act3autochess_h07_10",
         units: [
-          ["enemy_1435_dsflys","fixed",3,6,[40024.9326,691.3614,80,30,3.5,0.91]]
+          ["enemy_1435_dsflys","fixed",3,6,[62632,643,80,30,3.5,0.91]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [6175000,1728.4035,600,30,5,1.04],
+        stats: [6175000,1608,600,30,5,1.04],
         round: 15, template: "act3autochess_h08_06",
         units: [
-          ["enemy_9007_acelem","fixed",2,2,[282528.936,1382.7228,200,40,1,0.65]]
+          ["enemy_9007_acelem","fixed",2,2,[574737,1286,200,40,1,0.65]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }
     },
     "enemy_2124_dyjsfg": {
       "normal": {
-        stats: [1950000,1509.47239,1000,10,6,0.39],
+        stats: [1950000,3215,1000,10,6,0.39],
         round: 14, template: "act3autochess_h07_11",
         units: [
-          ["enemy_1299_ymkilr_2","fixed",2,4,[86328.286,2304.538,300,20,2.5,1.43]]
+          ["enemy_1299_ymkilr_2","fixed",2,4,[135088,2144,300,20,2.5,1.43]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       }

@@ -4,7 +4,7 @@
 
 《明日方舟》**卫戍协议·规程**的非官方玩家工具，由 [WakingSeasons](https://github.com/WakingSeasons) 制作和维护。支持电脑与手机浏览器，无需登录。
 
-[打开在线工具](https://wakingseasons.github.io/garrison-tool/) · [本次更新：v1.3.1](docs/releases/v1.3.1.md) · [完整更新记录](CHANGELOG.md) · [反馈问题](https://github.com/WakingSeasons/garrison-tool/issues)
+[打开在线工具](https://wakingseasons.github.io/garrison-tool/) · [本次更新：v1.4.0](docs/releases/v1.4.0.md) · [完整更新记录](CHANGELOG.md) · [反馈问题](https://github.com/WakingSeasons/garrison-tool/issues)
 
 ## 能做什么
 
@@ -32,7 +32,7 @@
 
 ### 集中查资料
 
-- **敌方资料**：10 名 Boss、九类特训敌人、179 种候选敌人。Boss 提供终极模拟的开场属性、多人共享血量参考，以及随行敌人的数量和属性。铳、鳍、矩兽可查同盟全场路线；特训敌人可查基础属性。所有卡片支持名称／类别搜索与对应 PRTS 链接。
+- **敌方资料**：10 名 Boss、九类特训敌人、179 种特训候选。各分类顶部收录同盟终极模拟实战记录中的悬赏，按第 3、9、11 回合分组，点击查看奖励和对应战斗的属性。Boss 共享生命池、随行面板和悬赏属性按路标档案馆口径。铳、鳍、矩兽可查同盟全场路线，敌人名称可跳转 PRTS。
 - **盟约报告**：查触发人数和盟约效果，也可从干员或阵容上的盟约入口查看。
 - **策略报告**：按角色、策略或数值检索，提供角色名字、头像和策略效果。部分策略可展开查看倍率、层数公式、升级节点、使用次数和来源。
 - **装备一览**：按等阶查询装备和联合效果，说明转职占两个装备位置、同名装备合并等区别。
@@ -60,7 +60,7 @@
 ## 资料与致谢
 
 - [PRTS：卫戍协议·规程](https://prts.wiki/w/卫戍协议·规程)：玩法与资料查询入口。
-- [可露希尔 Wiki：卫戍协议·规程](https://closure.wiki/zh-cn/stronghold-protocol/3)：本季干员、盟约、装备与敌方分类等资料。
+- [可露希尔 Wiki：卫戍协议·规程](https://closure.wiki/zh-cn/stronghold-protocol/3)：本季干员、盟约、装备、敌方分类与敌人头像。
 - [NGA 数据讨论](https://nga.178.com/read.php?tid=47877197)：数据讨论参考。
 - [Stronghold-Protocol 本季配置](https://github.com/sganggs/Stronghold-Protocol/tree/master/data/versions/act3autochess-v3_1)：敌方候选与出怪战力参考。
 - [路标档案馆：出怪预览](https://www.lubiao.wiki/tools/garrison-spawn-preview)：更细的出怪查询入口。
