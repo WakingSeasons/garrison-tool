@@ -15,7 +15,7 @@
   const root = document.getElementById('workspace');
   const layout = document.getElementById('encyclopedia-layout');
   const sidebarToggle = document.getElementById('toggle-sidebar');
-  const sectionButtons = layout.querySelectorAll('#encyclopedia-navigation [data-encyclopedia-section]');
+  const sectionButtons = document.querySelectorAll('#encyclopedia-navigation [data-encyclopedia-section]');
   const sectionPanels = layout.querySelectorAll('[data-section-panel]');
   const roster = document.getElementById('roster-panel');
   const allianceDialog = document.getElementById('alliance-dialog');
@@ -24,6 +24,7 @@
   const paneSwitcher = document.getElementById('pane-switcher');
   const paneSwitchButtons = paneSwitcher.querySelectorAll('[data-mobile-pane]');
   const mobileLayout = window.matchMedia('(max-width: 760px), (max-width: 1000px) and (pointer: coarse)');
+  const mobileUI = window.GARRISON_MOBILE;
   const clearRoster = document.getElementById('clear-roster');
   const rosterToggle = document.getElementById('toggle-roster');
   const transferDialog = document.getElementById('transfer-dialog');
@@ -33,7 +34,8 @@
   let saved;
   try { saved = localStorage.getItem(storageKey); } catch { storageAvailable = false; }
   const state = model.restore(saved);
-  if (!saved && mobileLayout.matches) state.panes[0].filtersOpen = false;
+  const mobileFilters = new Set();
+  const filtersOpen = pane => mobileLayout.matches ? mobileFilters.has(pane.id) : pane.filtersOpen;
   let mobilePane = 'primary';
   const operatorCount = data.operators.filter(operator => operator.tier !== 'special').length;
   const tierLabel = tier => tier === 'special' ? '特殊' : `${tier} 阶`;
@@ -108,7 +110,7 @@
       <div class="operator-results"></div><div class="empty-state" hidden><span aria-hidden="true">⌕</span><h3>没有匹配的干员</h3><p>可以减少筛选条件，或清空检索词。</p><button type="button" class="secondary-button" data-reset-pane>重置本侧筛选</button><button type="button" class="text-button" data-research-home>查看机制联动 ↗</button></div>
       <footer class="pane-footer"><span>${operatorCount} 名参战干员 · ${data.operators.length - operatorCount} 个特殊条目</span><a href="${data.modeSource}" target="_blank" rel="noopener noreferrer">可露希尔 Wiki ↗</a></footer></div>`;
     root.append(node);
-    node.querySelector('[data-filters-details]').open = pane.filtersOpen;
+    node.querySelector('[data-filters-details]').open = filtersOpen(pane);
     node.querySelector('.pane-scroll').addEventListener('scroll', event => {
       if (root.hidden) return;
       const current = state.panes.find(item => item.id === node.dataset.pane);
@@ -233,6 +235,7 @@
     }
     headerSearch.placeholder = searchPlaceholders[state.section];
     headerSearch.disabled = !operators && !Object.hasOwn(state.catalogQueries, state.section);
+    mobileUI?.setSearchAvailable(!headerSearch.disabled);
     const query = operators
       ? headerPane().filters.query
       : state.catalogQueries[state.section] || '';
@@ -329,7 +332,7 @@
     const node = root.querySelector(`[data-pane="${pane.id}"]`) || mountPane(pane);
     const scrollTop = pane.scrollTop;
     const f = pane.filters;
-    node.querySelector('[data-filters-details]').open = pane.filtersOpen;
+    node.querySelector('[data-filters-details]').open = filtersOpen(pane);
     node.querySelector('h2').textContent = f.alliances.length ? f.alliances.join(' · ') : '全部干员';
     node.querySelector('.pane-thresholds').innerHTML = f.alliances.map(name => {
       const { thresholds, exclusiveMax } = definitions[name];
@@ -394,6 +397,7 @@
     const limit = state.personnelDocument ? 9 : 8;
     const memberCount = document.getElementById('member-count');
     memberCount.textContent = `${state.members.length}/${limit}`;
+    mobileUI?.setRosterCount(memberCount.textContent);
     memberCount.title = `已选 ${state.members.length} 人，参考上限 ${limit} 人`;
     const personnelButton = document.getElementById('toggle-personnel-document');
     personnelButton.classList.toggle('selected', state.personnelDocument);
@@ -419,12 +423,13 @@
         <button type="button" class="remove-member" data-remove-member="${member.id}" aria-label="移除${operator.name}">×</button>
       </article>`;
     }).join('') : '<div class="roster-drop-placeholder">点击干员卡片上的「加入阵容」。</div>';
-    document.getElementById('roster-body').hidden = !state.rosterOpen;
+    const rosterExpanded = mobileLayout.matches || state.rosterOpen;
+    document.getElementById('roster-body').hidden = !rosterExpanded;
     rosterToggle.textContent = state.rosterOpen ? '收起 ⌄' : '展开 ⌃';
     rosterToggle.setAttribute('aria-expanded', String(state.rosterOpen));
-    clearRoster.hidden = !state.rosterOpen;
+    clearRoster.hidden = !rosterExpanded;
     clearRoster.disabled = !state.members.length;
-    roster.classList.toggle('is-open', state.rosterOpen);
+    roster.classList.toggle('is-open', rosterExpanded);
   }
   function render() {
     for (const panel of sectionPanels) panel.hidden = panel.dataset.sectionPanel !== state.section;
@@ -445,7 +450,11 @@
     mobilePane = 'compare';
     if (allianceDialog.open) allianceDialog.close();
     render();
-    if (!mobileLayout.matches) root.querySelector('[data-pane="compare"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (mobileLayout.matches) {
+      mobileUI?.closeRosterForNavigation();
+      const pane = root.querySelector('[data-pane="compare"]');
+      (name ? pane?.querySelector('.results-heading') : pane)?.scrollIntoView({ block: 'start' });
+    } else root.querySelector('[data-pane="compare"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     notify(name ? `右侧已打开${name}检索，左侧与阵容保留` : '已打开独立的右侧检索');
   }
   document.addEventListener('garrison:apply-recognition',event=>{
@@ -475,8 +484,11 @@
     const first = !state.members.length;
     if (!model.addMember(state, id, pane?.elites.includes(id))) { notify(`${operator.name}已在阵容，不重复计数`); return; }
     window.GARRISON_USAGE?.record('roster');
-    if (first) state.rosterOpen = true;
-    render(); notify(`已加入${operator.name} · 阵容 ${state.members.length} 人`);
+    if (first && !mobileLayout.matches) state.rosterOpen = true;
+    const scroll = window.scrollY;
+    render();
+    if (mobileLayout.matches) window.scrollTo({ top: scroll, behavior: 'instant' });
+    notify(`已加入${operator.name} · 阵容 ${state.members.length} 人`);
   }
   function showAlliance(name) {
     if (!definitions[name]) return;
@@ -513,7 +525,7 @@
     transferDialog.showModal();
   }
   searchScope.addEventListener('change', renderHeaderSearch);
-  mobileLayout.addEventListener('change', renderHeaderSearch);
+  mobileLayout.addEventListener('change', render);
   root.addEventListener('change', event => {
     if (!event.target.matches('[data-hide-banned]')) return;
     state.hideBannedOperators = event.target.checked;
@@ -551,7 +563,14 @@
     if (!node) return;
     const pane = state.panes.find(pane => pane.id === node.dataset.pane);
     if (!pane) return;
-    if (event.target.matches('[data-filters-details]')) pane.filtersOpen = event.target.open;
+    if (event.target.matches('[data-filters-details]')) {
+      if (mobileLayout.matches) {
+        if (event.target.open) mobileFilters.add(pane.id);
+        else mobileFilters.delete(pane.id);
+        return;
+      }
+      pane.filtersOpen = event.target.open;
+    }
     else if (event.target.matches('[data-effect-alliance]')) {
       const name = event.target.dataset.effectAlliance;
       pane.effectsExpanded = pane.effectsExpanded.filter(value => value !== name);
@@ -562,7 +581,12 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('button'); if (!button) return;
     if(button.hasAttribute('data-open-recognized-bans')){
-      state.section='operators';state.panes[0].filtersOpen=true;mobilePane='primary';render();
+      state.section='operators';mobilePane='primary';
+      if (mobileLayout.matches) {
+        mobileFilters.add('primary');
+        mobileUI?.selectSection();
+      } else state.panes[0].filtersOpen=true;
+      render();
       const bans=root.querySelector('[data-pane="primary"] .ban-settings');bans.open=true;bans.scrollIntoView({block:'nearest'});return;
     }
     if (button.dataset.mobilePane) {
@@ -581,6 +605,7 @@
         state.section = next;
         render();
       }
+      if (mobileLayout.matches) mobileUI?.selectSection();
       return;
     }
     if (button.dataset.catalogFilter) {
@@ -645,14 +670,14 @@
       if (!state.members.length || !window.confirm('清空当前阵容中的全部干员和转职配装？')) return;
       state.members = [];
       render();
-      rosterToggle.focus({ preventScroll: true });
+      (mobileLayout.matches ? document.getElementById('mobile-roster-close') : rosterToggle).focus({ preventScroll: true });
       notify('阵容已清空');
     }
     else if (button.id === 'toggle-personnel-document') { state.personnelDocument = !state.personnelDocument; renderRoster(); persist(); }
     else if (button.id === 'alliance-dialog-close') allianceDialog.close();
   });
   // 使用指针捕获完成拖动，避免依赖浏览器原生Drag & Drop的跨容器投放握手。
-  // 手机只从头像发起拖动，让卡片标题区域可以滚动。
+  // 手机使用卡片的加入按钮，整个卡片都能用于开始滑动。
   let dragging = null;
   function overRoster(event) {
     const rect = roster.getBoundingClientRect();
@@ -665,9 +690,10 @@
     roster.classList.remove('drop-ready','drop-active'); document.body.classList.remove('dragging-card');
   }
   document.addEventListener('pointerdown', event => {
+    if (mobileLayout.matches) return;
     if (event.button !== 0 || event.isPrimary === false || event.target.closest('button,a,input,summary')) return;
     const card = event.target.closest('.operator-card'); if (!card || card.hasAttribute('data-reference-only')) return;
-    if (event.pointerType === 'touch' && !event.target.closest(mobileLayout.matches ? '.operator-avatar' : '.operator-heading')) return;
+    if (event.pointerType === 'touch' && !event.target.closest('.operator-heading')) return;
     cancelDrag();
     dragging = { card, pointerId: event.pointerId, id: card.dataset.operatorId,
       paneId: card.closest('[data-pane]').dataset.pane, x: event.clientX, y: event.clientY, moved: false };

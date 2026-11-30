@@ -7,7 +7,7 @@
   <meta name="description" content="明日方舟卫戍协议·规程玩家工具：按特质与联动检索干员，并排配队、管理本局 BAN 位，查询敌人、策略与装备，支持截图识别本局信息。">
   <title>卫戍协议·规程 · 盟约与阵容研究</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23212c32'/%3E%3Cpath d='M11 10h18L20 30Z' fill='%2376baa9'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=1.5.0">
+  <link rel="stylesheet" href="./styles.css?v=1.6.0">
   <link rel="stylesheet" href="./capture/page.css?v=1.1.0">
   <script src="./data.js" defer></script>
   <script src="./alliances.js" defer></script>
@@ -28,16 +28,22 @@
   <script src="./enemy-stats-data.js?v=1.4.0" defer></script>
   <script src="./usage.js?v=1.3.1" data-goatcounter-site="garrison-tool" defer></script>
   <script src="./enemy-stats.js?v=1.4.0" defer></script>
-  <script src="./enemies.js?v=1.5.0" defer></script>
-  <script src="./app.js?v=1.3.1" defer></script>
+  <script src="./enemies.js?v=1.6.0" defer></script>
+  <script src="./mobile-layout.js?v=1.6.0" defer></script>
+  <script src="./app.js?v=1.6.0" defer></script>
   <script src="./research.js" defer></script>
-  <script src="./site-info.js?v=1.1.0" defer></script>
+  <script src="./site-info.js?v=1.6.0" defer></script>
   <script type="module" src="./capture/page.mjs?v=1.1.0"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="brand"><span class="brand-mark" aria-hidden="true">▽</span><div><h1>卫戍协议·规程<span class="brand-divider">／</span><span class="brand-subtitle">盟约与阵容研究</span></h1><p>GARRISON PROTOCOL · REGULATIONS</p></div></div>
-    <div class="header-search">
+    <div class="mobile-bar" aria-label="手机快捷入口">
+      <button type="button" id="mobile-menu-toggle" aria-haspopup="dialog" aria-controls="mobile-tools-dialog">栏目</button>
+      <button type="button" id="mobile-search-toggle" aria-controls="header-search" aria-expanded="false">搜索</button>
+      <button type="button" id="mobile-roster-toggle" aria-haspopup="dialog" aria-controls="mobile-roster-dialog">阵容 <span data-mobile-roster-count>0/8</span></button>
+    </div>
+    <div class="header-search" id="header-search">
       <label class="search-field">
         <span>任意词</span>
         <input id="header-any-search" type="search" data-search="query" aria-label="任意词搜索" placeholder="搜索盟约、特质、机制、技能…" autocomplete="off">
@@ -48,9 +54,7 @@
         <option value="compare">右侧</option>
       </select>
     </div>
-    <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="更多功能" aria-controls="header-actions" aria-expanded="false" title="更多功能">⋯</button>
     <div class="header-actions" id="header-actions">
-      <p class="mobile-menu-title">卫戍协议·规程</p>
       <div class="header-workspace-actions">
         <button type="button" class="secondary-button" data-research-home>机制联动 <span aria-hidden="true">↗</span></button>
         <button type="button" class="primary-button" id="add-compare">＋ 并排检索</button>
@@ -114,18 +118,18 @@
             <label id="capture-drop" class="capture-drop" tabindex="0" role="button" aria-label="上传本局截图"><input id="capture-files" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden><strong>＋ 点击上传或拖入截图</strong><span>也可以 Ctrl+V 粘贴 · 最多两张</span><small>一张拍全就够，缺失时再补第二张</small></label>
             <p id="capture-error" class="capture-error" role="alert" hidden></p><div id="capture-previews" class="capture-previews"></div>
             <div class="capture-actions"><button type="button" class="primary-button" id="capture-run" disabled>开始识别</button><button type="button" class="text-button" id="capture-clear" disabled>清空截图</button></div><p id="capture-progress" class="capture-note" role="status" aria-live="polite">图片仅在当前浏览器处理，识别资源按需加载。</p>
-            <p class="capture-note">尽量拍清盟约名称和右侧敌方信息。暂停页没有模式／难度也可使用；两张截图应来自同一局、同一次盟约选择。</p>
+            <details class="capture-fold" data-mobile-fold open><summary>截图说明 <span class="details-chevron" aria-hidden="true">⌄</span></summary><p class="capture-note">尽量拍清盟约名称和右侧敌方信息。暂停页没有模式／难度也可使用；两张截图应来自同一局、同一次盟约选择。</p></details>
             <section id="capture-mark-editor" class="capture-mark-editor" aria-labelledby="capture-mark-title"><div class="capture-mark-heading"><h4 id="capture-mark-title">标记干员与盟约</h4><small id="capture-mark-count">7 项</small></div><p class="capture-note">标记你关心的对象，识别后查看哪些被 BAN。名单独立保存在本机，可随时增删。</p><label class="capture-mark-label" for="capture-mark-search">添加标记</label><input id="capture-mark-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="capture-mark-suggestions" placeholder="输入干员或盟约名字…" autocomplete="off"><div id="capture-mark-suggestions" class="capture-mark-suggestions" role="listbox" aria-label="可添加的干员与盟约" hidden></div><div id="capture-mark-selected" class="capture-mark-selected" aria-label="已标记干员与盟约"></div><p id="capture-mark-empty" class="capture-note" hidden>当前没有标记对象，可以输入名字添加。</p></section>
           </section><section class="capture-box"><div class="capture-result-heading"><h3>文字结果</h3><button type="button" class="text-button" id="capture-copy" disabled>复制文字</button></div><p id="capture-status" class="capture-status" aria-live="polite">等待识别</p><div id="capture-mark-results" class="capture-mark-results" aria-live="polite" hidden></div><pre id="capture-result" tabindex="0"></pre>
             <details id="capture-editor" class="capture-editor" hidden><summary>修正／补全 <small>对照原图修改</small><span aria-hidden="true">⌄</span></summary><div id="capture-editor-fields"></div></details>
             <p id="capture-plan" class="capture-note" role="status" hidden></p><button type="button" class="primary-button capture-apply" id="capture-apply" disabled>套用已识别内容</button><p id="capture-apply-state" class="capture-note" role="status" aria-atomic="true"></p><div id="capture-next" class="capture-actions" hidden><button type="button" class="text-button" data-open-recognized-bans>前往干员 BAN 筛选 ↗</button><button type="button" class="text-button" data-encyclopedia-section="enemies">前往敌方资料 · 本局 ↗</button></div><p class="capture-note">BAN 状态按盟约推断，未直接识别禁用干员名单；本季规则细节待核实，以游戏为准。</p>
             <details id="capture-raw-panel" hidden><summary>原始识别文字</summary><pre id="capture-raw"></pre></details>
           </section></div>
-          <section class="capture-examples"><h3>正确截图示范 <small>点击放大查看</small></h3><div class="capture-example-grid">
+          <details class="capture-examples capture-fold" data-mobile-fold open><summary>正确截图示范 <span class="details-chevron" aria-hidden="true">⌄</span></summary><h3 class="capture-example-heading">正确截图示范 <small>点击放大查看</small></h3><div class="capture-example-grid">
             <button type="button" data-capture-example="solo"><img src="capture/assets/example-solo.png" alt="电脑独立模拟截图示范" loading="lazy"><span>电脑 · 独立模拟 ⤢</span></button>
             <button type="button" data-capture-example="phone"><img src="capture/assets/example-phone.jpg" alt="手机宽屏截图示范" loading="lazy"><span>手机 · 宽屏截图 ⤢</span></button>
             <button type="button" data-capture-example="coop"><img src="capture/assets/example-coop.png" alt="同盟模拟截图示范" loading="lazy"><span>同盟模拟 ⤢</span></button>
-          </div></section>
+          </div></details>
         </div>
       </section>
       <section class="catalog-page" data-section-panel="friends" aria-labelledby="friends-title" hidden>
@@ -173,7 +177,7 @@
       </section>
       <section class="catalog-page" data-section-panel="enemies" aria-labelledby="enemy-report-title" hidden>
         <div class="catalog-heading"><p class="eyebrow">ENEMY RECORDS</p><h2 id="enemy-report-title">敌方资料</h2><p>查看 Boss、特训和悬赏敌人，点击敌人名称前往 PRTS。</p></div>
-        <div class="catalog-controls enemy-catalog-controls"><div class="enemy-category-options" role="group" aria-label="敌人分类"></div><span class="catalog-count" id="enemy-report-count" aria-live="polite"></span></div>
+        <div class="catalog-controls enemy-catalog-controls"><button type="button" class="filter-button" id="enemy-category-toggle" aria-controls="enemy-category-options" aria-expanded="false">分类：全部</button><div class="enemy-category-options" id="enemy-category-options" role="group" aria-label="敌人分类"></div><span class="catalog-count" id="enemy-report-count" aria-live="polite"></span></div>
         <p id="enemy-session-review" class="session-review" hidden></p>
         <div class="catalog-results" id="enemy-report-results" tabindex="0" aria-label="敌方资料检索结果"></div>
         <footer class="catalog-footer enemy-catalog-footer"><span>候选敌人按出怪战力参考值由低到高排列，具体出怪随回合与随机结果变化。</span><a href="https://closure.wiki/zh-cn/stronghold-protocol/3" target="_blank" rel="noopener noreferrer">可露希尔 Wiki ↗</a><a href="https://github.com/sganggs/Stronghold-Protocol/tree/master/data/versions/act3autochess-v3_1" target="_blank" rel="noopener noreferrer">本季出怪配置 ↗</a></footer>
@@ -223,6 +227,19 @@
       <div class="roster-members" id="roster-members"></div><p class="roster-footnote">按不同干员统计拟上场阵容；人数进度与实际叠层数分别记录。点击盟约查看效果，点 ↗ 在右侧找补位干员。</p>
     </div>
   </aside>
+  <button type="button" id="mobile-scroll-tools" class="mobile-scroll-tools" aria-haspopup="dialog" aria-controls="mobile-tools-dialog" hidden>工具</button>
+  <dialog id="mobile-tools-dialog" class="mobile-sheet" aria-labelledby="mobile-tools-title">
+    <div class="modal-heading"><h2 id="mobile-tools-title">栏目与工具</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="关闭工具" autofocus>×</button></form></div>
+    <div class="mobile-sheet-shortcuts">
+      <button type="button" id="mobile-tools-search" class="secondary-button">搜索</button>
+      <button type="button" id="mobile-tools-roster" class="secondary-button" aria-haspopup="dialog" aria-controls="mobile-roster-dialog">阵容 <span data-mobile-roster-count>0/8</span></button>
+    </div>
+    <div id="mobile-tools-navigation"></div>
+    <div id="mobile-tools-actions"></div>
+  </dialog>
+  <dialog id="mobile-roster-dialog" class="mobile-sheet" aria-labelledby="mobile-roster-title">
+    <div class="modal-heading"><h2 id="mobile-roster-title">阵容管理</h2><form method="dialog"><button type="submit" id="mobile-roster-close" class="icon-button" aria-label="关闭阵容" autofocus>×</button></form></div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="transfer-dialog" aria-labelledby="transfer-title">
     <div class="modal-heading">
@@ -375,7 +392,11 @@
     </div>
     <ol class="release-history">
       <li>
-        <div class="release-heading"><h3>v1.5.0</h3><span class="release-latest">当前版本</span><time datetime="2026-11-30">2026-11-30</time></div>
+        <div class="release-heading"><h3>v1.6.0</h3><span class="release-latest">当前版本</span><time datetime="2026-11-30">2026-11-30</time></div>
+        <ul><li>手机端改为整页滚动。往下看时，页头和筛选随页面滚走，往回滑才显示「工具」。</li><li>搜索、栏目和阵容按需打开。加入干员时留在当前浏览位置，点「找补位」可直接打开右侧检索。</li></ul>
+      </li>
+      <li>
+        <div class="release-heading"><h3>v1.5.0</h3><time datetime="2026-11-30">2026-11-30</time></div>
         <ul><li>在飞行敌人卡片的「查看属性」旁新增「查看路线」。按回合查看出生口、方向和终点，多条路线可以单独查看。</li><li>覆盖同盟终极模拟的 14 种常规飞行敌人和 7 种飞行悬赏目标。悬赏路线标为社区规则推算。</li></ul>
       </li>
       <li>
