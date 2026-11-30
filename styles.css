@@ -1066,6 +1066,24 @@ dialog{padding:0;border:1px solid #dbe6d4;border-radius:10px;color:var(--ink);bo
 
 .boss-route-sources a { color: #29634f; font-size: 12px; }
 
+.flight-route-dialog { width: min(760px, calc(100vw - 24px)); }
+.flight-route-dialog .boss-route-zoom.is-zoomed { width: max(140%, 620px); }
+.flight-route-key { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.flight-route-key button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #d1ded4;
+  border-radius: 5px;
+  background: #fff;
+  color: #315345;
+  font-size: 12px;
+}
+.flight-route-key button[aria-pressed="true"] { background: #e5f0e8; border-color: #8cab99; }
+.flight-route-swatch { width: 12px; height: 4px; border-radius: 2px; }
+
 .enemy-stats-caption {
   margin: 12px 0 8px;
   color: #66542e;

@@ -33,13 +33,14 @@
     stats.setAttribute('aria-controls','enemy-stats-dialog');
     stats.onclick=()=>window.GARRISON_ENEMY_STAT_VIEW.open(enemy);
     actions.append(stats);
-    if(boss&&window.GARRISON_BOSS_ROUTE_VIEW?.has(enemy.id)){
+    const routeView = boss ? window.GARRISON_BOSS_ROUTE_VIEW : window.GARRISON_FLIGHT_ROUTE_VIEW;
+    if (routeView?.has(boss ? enemy.id : enemy)) {
       const route=node('button','enemy-route-trigger','查看路线');
       route.type='button';
       route.setAttribute('aria-label','查看'+enemy.name+'路线');
       route.setAttribute('aria-haspopup','dialog');
-      route.setAttribute('aria-controls','boss-route-dialog');
-      route.onclick=()=>window.GARRISON_BOSS_ROUTE_VIEW.open(enemy);
+      route.setAttribute('aria-controls', boss ? 'boss-route-dialog' : 'flight-route-dialog');
+      route.onclick=()=>routeView.open(enemy);
       actions.append(route);
     }
     entry.append(link,actions);
