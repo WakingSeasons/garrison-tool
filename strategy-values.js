@@ -2,6 +2,8 @@
 
 (() => {
   const season = 'https://github.com/sganggs/Stronghold-Protocol/blob/55f528e9fc4872388360ee85e13eca8594856204/data/versions/act3autochess-v3_1/';
+  const current = ['12 月调整公告 ↗', 'https://ak.hypergryph.com/news/6239'];
+  const changes = ['调整数值 ↗', 'https://prts.wiki/w/卫戍协议·规程/更新记录'];
   const commands = ['本季策略配置 ↗', season + 'bands.json'];
   const effects = ['本季效果配置 ↗', season + 'effects.json'];
   const tokens = ['本季召唤物配置 ↗', season + 'tokens.json'];
@@ -38,15 +40,19 @@
       sources: [commands, effects]
     },
     '不融信念': {
-      rows: [['在场 6 名不同［谢拉格］干员', '每 25 秒吹过一阵寒风，使敌人寒冷 20 + 0.1 × 谢拉格层数 秒。']],
-      sources: [commands, effects]
+      rows: [
+        ['获得耶拉', '第 4、7、10、13 回合各获得 1 名，共 4 名。'],
+        ['6 谢拉格 · 不眠雪山', '基础生命 33,000，攻击 1,500，防御 600，法抗 30。雪山形态阻挡 5，牵引技能消耗 14 技力。'],
+        ['层数加成', '每 1 层谢拉格额外提升 2% 最大生命和 1% 攻击力。雪山形态攻击冻结目标时造成 350% 攻击力的法术伤害并解除冻结。']
+      ],
+      sources: [current, changes, ['PRTS · 不眠雪山 ↗', 'https://prts.wiki/w/“不眠雪山”']]
     },
     '量体裁衣': {
       rows: [
-        ['隐匿时长', '在场 6 名不同［叙拉古］干员时，叙拉古干员部署后隐匿 32 + 0.4 × 叙拉古层数 秒，与部署后的攻速加成等时长。'],
-        ['攻击触发', '隐匿期间和解除隐匿后的 10 秒内，攻击有 3% 概率造成 5,000 + 50 × 叙拉古层数 点真实伤害，并使目标恐惧 3 秒。']
+        ['6 叙拉古 · 随机异常', '每次攻击有 65% 概率附加一种随机异常状态，冷却 0.2 秒，持续 1.5 + 0.003 × 叙拉古层数 秒。'],
+        ['至少 2 种异常', '每秒对自身及周围敌人造成 1,400 + 12 × 叙拉古层数 点真实伤害。']
       ],
-      sources: [commands, effects]
+      sources: [current, changes]
     },
     '溃心领域': {
       rows: [['每回合使用次数', '第 1～3 回合 1 次，第 4～7 回合 2 次，第 8～11 回合 3 次，第 12 回合起 4 次。每次触发的恐惧都持续 3 秒。']],

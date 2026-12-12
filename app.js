@@ -81,17 +81,17 @@
     node.setAttribute('aria-labelledby', `${pane.id}-title`);
     const allianceItems = names => names.map(name => [name, name, `${data.operators.filter(operator => operator.tier !== 'special' && operator.alliances.includes(name)).length} 名固定成员`]);
     const banItems = names => names.map(name => [name, name]);
-    node.innerHTML = `<div class="pane-heading"><div><span class="pane-index">${pane.id === 'primary' ? '01 · 主检索' : '02 · 并排检索'}</span><div class="pane-title-line"><h2 id="${pane.id}-title">全部干员</h2><div class="pane-thresholds" aria-label="盟约触发人数"></div></div></div><div class="pane-heading-actions"><button type="button" class="text-button" data-reset-pane>重置筛选</button>${pane.id === 'compare' ? '<button type="button" class="icon-button close-compare" data-close-compare aria-label="关闭右侧检索">×</button>' : ''}</div></div>
+    node.innerHTML = `<div class="pane-heading"><div><span class="pane-index">${pane.id === 'primary' ? '左侧' : '右侧'}</span><div class="pane-title-line"><h2 id="${pane.id}-title">全部干员</h2><div class="pane-thresholds" aria-label="盟约触发人数"></div></div></div><div class="pane-heading-actions"><button type="button" class="text-button" data-reset-pane>重置筛选</button>${pane.id === 'compare' ? '<button type="button" class="icon-button close-compare" data-close-compare aria-label="关闭右侧检索">×</button>' : ''}</div></div>
       <div class="pane-scroll" tabindex="0" aria-label="${pane.id === 'primary' ? '左侧' : '右侧'}检索内容">
-      <label class="search-field name-search"><span>干员名称</span><input type="search" data-search="nameQuery" aria-label="${pane.id === 'primary' ? '左侧' : '右侧'}搜索干员名称" placeholder="仅搜索干员名称／英文名" autocomplete="off"></label>
+      <label class="search-field name-search"><span>干员名称</span><input type="search" data-search="nameQuery" aria-label="${pane.id === 'primary' ? '左侧' : '右侧'}搜索干员名称" placeholder="输入中文名或英文名" autocomplete="off"></label>
       <details class="filters-box" data-filters-details><summary><span>筛选条件</span><small class="filter-selection-count"></small><span class="details-chevron" aria-hidden="true">⌄</span></summary><div class="filters-content">
       ${groupMarkup('tiers', [['all', '不限'], ...data.tiers.map(tier => [tier, tierLabel(tier)])], '阶级')}
-      <div class="filter-row mode-row"><span class="filter-label">筛选方式</span><div class="match-switch" role="group" aria-label="统一筛选方式"><button type="button" data-mode="single">单选</button><button type="button" data-mode="all">多选 · 全部符合</button><button type="button" data-mode="any">多选 · 符合任一</button></div></div><p class="mode-help"></p>
+      <div class="filter-row mode-row"><span class="filter-label">筛选方式</span><div class="match-switch" role="group" aria-label="统一筛选方式"><button type="button" data-mode="single">单选</button><button type="button" data-mode="all">多选 · 全部符合</button><button type="button" data-mode="any">多选 · 符合任一</button></div></div>
       ${groupMarkup('alliances', [['all', '不限'], ...allianceItems(data.coreAlliances)], '核心盟约')}
       ${groupMarkup('alliances', allianceItems(data.addonAlliances), '独立盟约')}
       ${groupMarkup('categories', [['all', '不限'], ...analysis.categories.map(name => [name, name])], '特质分类')}
       ${groupMarkup('keywords', [['all', '不限'], ...Object.entries(analysis.terms).map(([id, term]) => [id, term.label])], '联动词条')}
-      <p class="filter-footnote">各组条件同时生效；多选阶级表示允许范围。分类与联动词条在同一段效果中匹配。</p>
+      <p class="filter-footnote">多选阶级时符合其一即可，分类与词条需匹配同一段特质。</p>
       <details class="ban-settings">
         <summary><span>本局 BAN 位</span><small class="ban-selection-count"></small><span class="details-chevron" aria-hidden="true">⌄</span></summary>
         <div class="ban-settings-content">
@@ -125,7 +125,7 @@
     return `<div class="alliance-rule-list">${definition.rules.map(rule => {
       const active = rule.kind === 'members' && progress.activeThreshold >= rule.threshold;
       return `<div class="alliance-rule ${active ? 'is-active' : ''} ${rule.kind === 'note' ? 'activation-note' : ''}"><span class="rule-label">${rule.kind === 'members' ? `${rule.threshold} 人${active ? ' · 已激活' : ''}` : escapeHtml(rule.label)}</span><p>${escapeHtml(rule.body)}</p></div>`;
-    }).join('')}</div>${compact ? '' : `<p class="reference-note">人数激活与层数奖励分别判断；公式中的“层数”指游戏内实际累计值。</p><a class="source-link" href="${definition.source}" target="_blank" rel="noopener noreferrer">用户提供的规程数据 · 原讨论来源 ↗</a>`}`;
+    }).join('')}</div>${compact ? '' : `<p class="reference-note">人数激活与层数奖励分别判断；公式中的“层数”指游戏内实际累计值。</p><a class="source-link" href="${definition.source}" target="_blank" rel="noopener noreferrer">查看盟约资料来源 ↗</a>`}`;
   }
   function progressLabel(progress) {
     if (!progress.count) return `未编入阵容 · ${progress.nextThreshold} 人激活`;
@@ -136,7 +136,7 @@
     node.querySelector('.alliance-reference').innerHTML = names.length ? `<div class="section-kicker">已选盟约 · 效果说明</div>${names.map(name => {
       const progress = model.allianceProgress(name, state.members);
       return `<details class="alliance-effect" data-effect-alliance="${name}"${pane.effectsExpanded.includes(name) ? ' open' : ''}><summary><span class="alliance-name ${data.coreAlliances.includes(name) ? 'core-name' : ''}">${name}</span><span class="alliance-progress-label ${progress.activeThreshold ? 'active' : ''}">${progressLabel(progress)}</span><span class="details-chevron" aria-hidden="true">⌄</span></summary>${ruleMarkup(name, { compact: true })}</details>`;
-    }).join('')}` : '<p class="reference-placeholder">选择盟约，即可在这里查看各档效果；点击阵容中的盟约也能查看。</p>';
+    }).join('')}` : '';
   }
   function abilityMarkup(text) {
     return escapeHtml(text).replace(/【([^】]+)】/g, '<span class="inline-alliance">$1</span>')
@@ -168,10 +168,10 @@
     const trait = elite ? operator.elite.text : operator.ordinary.text;
     const training = data.trainingByTier[operator.tier];
     const trigger = operator.facts?.find(([label]) => label === '触发依据')?.[1] || operator.trigger;
-    return `<article class="operator-card${banned ? ' is-banned' : ''}" data-operator-id="${operator.id}"${canJoin ? ' title="可拖入下方阵容"' : ' data-reference-only'} draggable="false" aria-label="${operator.name}的${canJoin ? '干员' : '单位'}信息">
+    return `<article class="operator-card${banned ? ' is-banned' : ''}" data-operator-id="${operator.id}" data-tier="${operator.tier}"${canJoin ? ' title="可拖入下方阵容"' : ' data-reference-only'} draggable="false" aria-label="${operator.name}的${canJoin ? '干员' : '单位'}信息">
       <div class="operator-heading">
         <div class="operator-identity">
-          ${avatarMarkup(operator, 34)}
+          ${avatarMarkup(operator, 38)}
           <div class="name-line"><h3>${operator.name}</h3><span class="tier-badge">${tierLabel(operator.tier)}</span>${banned ? '<span class="ban-tag">BAN</span>' : availability==='unknown'?'<span class="ban-pending-tag">BAN 待核对</span>':''}</div>
         </div>
         <div class="card-alliances">${operator.alliances.map(name => `<button type="button" class="alliance-badge ${data.coreAlliances.includes(name) ? 'core-badge' : 'addon-badge'}" data-compare-alliance="${name}" title="在右侧查看${name}的效果与干员">${name}</button>`).join('')}</div>
@@ -271,8 +271,9 @@
     const results = panel.querySelector('.catalog-results');
     const scrollTop = resetScroll ? 0 : results.scrollTop;
     const selected = catalogFilters[section];
-    const needle = catalogQueries[section].trim().toLowerCase();
-    const matches = (...fields) => !needle || fields.some(field => field.toLowerCase().includes(needle));
+    const normalizeSearch = value => value.trim().toLowerCase().replace(/(\d),(?=\d{3}\b)/g, '$1');
+    const needle = normalizeSearch(catalogQueries[section]);
+    const matches = (...fields) => !needle || fields.some(field => normalizeSearch(field).includes(needle));
     for (const button of panel.querySelectorAll('[data-catalog-filter]')) {
       const active = button.dataset.catalogFilter === selected;
       button.classList.toggle('selected', active);
@@ -327,6 +328,31 @@
     results.innerHTML = markup.join('') || `<div class="relation-empty"><h3>没有匹配的${noun}</h3><p>换个关键词，或选择「全部」扩大范围。</p></div>`;
     results.scrollTop = scrollTop;
   }
+  function refreshOperatorCard(node, pane, operator) {
+    const card = node.querySelector('[data-operator-id="' + operator.id + '"]');
+    if (!card) return;
+    const expanded = card.querySelector('.trait-details').open;
+    const template = document.createElement('template');
+    template.innerHTML = renderCard(operator, pane);
+    const next = template.content.firstElementChild;
+    next.querySelector('.trait-details').open = expanded;
+    card.replaceWith(next);
+  }
+
+  function refreshMembership(operator) {
+    if (state.section === 'operators') {
+      for (const pane of state.panes) {
+        const node = root.querySelector('[data-pane="' + pane.id + '"]');
+        refreshOperatorCard(node, pane, operator);
+        renderAllianceReference(node, pane);
+      }
+    } else if (state.section === 'alliances') {
+      renderCatalog();
+    }
+    renderRoster();
+    persist();
+  }
+
   function renderPane(pane) {
     renderHeaderSearch();
     const node = root.querySelector(`[data-pane="${pane.id}"]`) || mountPane(pane);
@@ -356,7 +382,7 @@
       const selected = button.dataset.mode === f.selectionMode;
       button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected));
     }
-    node.querySelector('.mode-help').textContent = f.selectionMode === 'single' ? '各组单选；多选时可选择全部符合或符合任一。' : '模式统一作用于盟约、分类与词条；阶级始终按允许范围匹配。';
+
     const chips = [];
     for (const key of ['alliances', 'tiers', 'categories', 'keywords']) for (const value of f[key]) {
       const label = key === 'tiers' ? tierLabel(value) : key === 'keywords' ? analysis.terms[value].label : value;
@@ -486,7 +512,7 @@
     window.GARRISON_USAGE?.record('roster');
     if (first && !mobileLayout.matches) state.rosterOpen = true;
     const scroll = window.scrollY;
-    render();
+    refreshMembership(operator);
     if (mobileLayout.matches) window.scrollTo({ top: scroll, behavior: 'instant' });
     notify(`已加入${operator.name} · 阵容 ${state.members.length} 人`);
   }
@@ -551,7 +577,8 @@
     }
     const paneId = input === headerSearch ? headerPane().id : input.closest('[data-pane]')?.dataset.pane;
     const pane = state.panes.find(pane => pane.id === paneId);
-    if (!pane) return;
+    if (!pane || pane.filters[input.dataset.search] === input.value) return;
+    pane.scrollTop = 0;
     pane.filters[input.dataset.search] = input.value;
     renderPane(pane); persist();
   });
@@ -645,18 +672,23 @@
     } else if (button.dataset.preview) {
       const id = button.dataset.operator;
       pane.elites = pane.elites.filter(value => value !== id); if (button.dataset.preview === 'elite') pane.elites.push(id);
-      renderPane(pane); persist(); paneNode.querySelector(`[data-operator="${id}"][data-preview="${button.dataset.preview}"]`)?.focus({ preventScroll: true });
+      refreshOperatorCard(paneNode, pane, data.operators.find(operator => operator.id === id));
+      persist();
+      paneNode.querySelector(`[data-operator="${id}"][data-preview="${button.dataset.preview}"]`)?.focus({ preventScroll: true });
     } else if (button.dataset.addOp) {
       addMember(button.dataset.addOp, pane);
       paneNode?.querySelector(`[data-add-op="${button.dataset.addOp}"]`)?.focus({ preventScroll: true });
     } else if (button.dataset.removeMember) {
-      const name = data.operators.find(operator => operator.id === button.dataset.removeMember).name;
-      model.removeMember(state, button.dataset.removeMember); render(); notify(`已移除${name}，盟约人数已更新`);
+      const operator = data.operators.find(item => item.id === button.dataset.removeMember);
+      model.removeMember(state, button.dataset.removeMember);
+      refreshMembership(operator);
+      notify(`已移除${operator.name}，盟约人数已更新`);
     } else if (button.dataset.memberTransfer) {
       showTransfer(button.dataset.memberTransfer);
     } else if (button.dataset.memberElite) {
       const member = state.members.find(member => member.id === button.dataset.memberElite); member.elite = !member.elite;
-      render(); roster.querySelector(`[data-member-elite="${member.id}"]`)?.focus({ preventScroll: true });
+      refreshMembership(data.operators.find(operator => operator.id === member.id));
+      roster.querySelector(`[data-member-elite="${member.id}"]`)?.focus({ preventScroll: true });
     } else if (button.dataset.viewAlliance) showAlliance(button.dataset.viewAlliance);
     else if (button.dataset.compareAlliance) openCompare(button.dataset.compareAlliance);
     else if (button.id === 'add-compare') openCompare();

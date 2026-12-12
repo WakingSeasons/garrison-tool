@@ -9,7 +9,7 @@
   const zoom = document.getElementById('boss-route-zoom');
   const prts = document.getElementById('boss-route-prts');
   const source = document.getElementById('boss-route-source');
-  const clientRoot = 'https://github.com/Kengxxiao/ArknightsGameData/blob/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/levels/activities/act3autochess/';
+  const clientRoot = 'https://github.com/Kengxxiao/ArknightsGameData/blob/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/levels/activities/act3autochess/';
   const mapWiki = 'https://prts.wiki/w/卫戍协议·规程/战场一览';
   const colors = ['#805028', '#176751', '#265d9f', '#805495'];
   const cell = 60;
@@ -66,7 +66,6 @@
 
   function draw() {
     const id = mapSelect.value;
-    const beast = enemy.id === 'enemy_2124_dyjsfg';
     const point = ([row, col]) => [(col - 2 + 0.5) * cell, (rows - row + 0.5) * cell];
     const ctx = canvas.getContext('2d');
     const width = cols * cell;
@@ -96,11 +95,7 @@
     ctx.fillText('右侧', 13 * cell, height - cell / 2);
 
     const left = maps[id].left.map(leg => leg.map(point));
-    const right = maps[id][beast ? 'rightBeast' : 'right'].map(leg => leg.map(point));
-    if (beast) {
-      left[0][0][0] -= 0.2 * cell;
-      right[0][0][0] += 0.2 * cell;
-    }
+    const right = maps[id].right.map(leg => leg.map(point));
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     for (const legs of [left, right]) {
@@ -136,7 +131,7 @@
       legs.slice(1).forEach(([start], i) => marker(start, i + 1));
     }
 
-    canvas.setAttribute('aria-label', `${enemy.name} · 战场 #${id} · 同盟双人完整场地，两侧各自从出生点前往巡逻点 1、2、3，再返回 1`);
+    canvas.setAttribute('aria-label', `${enemy.name} · 战场 #${id} · 同盟双人完整场地，两侧各自从出生点前往巡逻点 1、2，再返回 1`);
     prts.href = mapWiki + '#%23' + id;
     source.href = clientRoot + 'level_act3autochess_h07_' + levels[enemy.id] + '.json';
   }

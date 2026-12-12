@@ -1,4 +1,4 @@
-/* 用户提供的规程数据TXT，2026-11-08；人数门槛与叠层奖励分别保留。 */
+/* 规程序列Ⅰ。12 月调整按客户端 V3_1_1 核对。 */
 window.GARRISON_ALLIANCES = {
   "炎": {
     "thresholds": [
@@ -14,12 +14,12 @@ window.GARRISON_ALLIANCES = {
       },
       {
         "label": "6炎",
-        "body": "战斗开始时，[炎]干员每次攻击时造成攻击力6%的随机元素损伤；全场敌人元素损伤恢复速度增加40%+0.3*层数",
+        "body": "战斗开始时，[炎]干员每次攻击附加攻击力20%的随机元素损伤。全场敌人元素损伤恢复速度增加（80 + 1.5 × 层数）%。",
         "kind": "members",
         "threshold": 6
       }
     ],
-    "source": "https://nga.178.com/read.php?tid=47877197"
+    "source": "https://ak.hypergryph.com/news/6239"
   },
   "萨尔贡": {
     "thresholds": [
@@ -35,12 +35,12 @@ window.GARRISON_ALLIANCES = {
       },
       {
         "label": "6萨尔贡",
-        "body": "[萨尔贡]干员每次开启技能时，在攻击范围内制造一个流沙地面。位于流沙地面上的敌人受到20%+0.025*层数(上限60%)的迟钝效果，每5秒造成一次5000+25*层数点法术伤害并束缚1秒；[萨尔贡]干员技能持续期间，攻击范围内的流沙地面使敌人的迟钝效果变为2倍，每秒受到800+4*层数点法术伤害",
+        "body": "[萨尔贡]干员每次开启技能时，在攻击范围内制造一个流沙地面。位于流沙地面上的敌人受到20%+0.025*层数(上限60%)的迟钝效果，每5秒造成一次5000+25*层数点法术伤害并束缚1秒；[萨尔贡]干员技能持续期间，攻击范围内的流沙地面使敌人的迟钝效果变为2倍，每秒受到1200+8*层数点法术伤害",
         "kind": "members",
         "threshold": 6
       }
     ],
-    "source": "https://nga.178.com/read.php?tid=47877197"
+    "source": "https://ak.hypergryph.com/news/6239"
   },
   "维多利亚": {
     "thresholds": [
@@ -87,12 +87,12 @@ window.GARRISON_ALLIANCES = {
       },
       {
         "label": "6谢拉格",
-        "body": "战斗开始时召唤可自主行动的雪山巨人，其攻击力和生命值随谢拉格层数提升而提升。雪山巨人将在巨人和雪山形态转换，雪山形态可以阻挡敌人并造成溅射伤害，雪山形态攻击被冻结的敌人时造成高额法术伤害并解除目标的冻结状态；巨人形态可以移动并对敌人造成远程溅射伤害",
+        "body": "每25秒吹过一阵寒风，使场上敌人寒冷（20 + 0.1 × 层数）秒。选择耶拉的「不融信念」时，改为召唤“不眠雪山”。",
         "kind": "members",
         "threshold": 6
       }
     ],
-    "source": "https://nga.178.com/read.php?tid=47877197"
+    "source": "https://ak.hypergryph.com/news/6239"
   },
   "阿戈尔": {
     "thresholds": [
@@ -129,12 +129,12 @@ window.GARRISON_ALLIANCES = {
       },
       {
         "label": "6叙拉古",
-        "body": "每次攻击时有30%概率为敌人随机附加一个异常状态，持续1+0.0018*层数秒；敌人存在2种或以上异常状态时，每秒对自身及周围一定范围内的敌人造成800+10*层数点真实伤害",
+        "body": "[叙拉古]干员部署后隐匿（32 + 0.4 × 层数）秒。隐匿期间和解除后10秒内，每次攻击有3%概率造成 5000 + 50 × 层数 点真实伤害，并使目标恐惧3秒。选择裁度的「量体裁衣」会替换此效果。",
         "kind": "members",
         "threshold": 6
       }
     ],
-    "source": "https://nga.178.com/read.php?tid=47877197"
+    "source": "https://ak.hypergryph.com/news/6239"
   },
   "卡西米尔": {
     "thresholds": [
@@ -150,12 +150,12 @@ window.GARRISON_ALLIANCES = {
       },
       {
         "label": "6卡西米尔",
-        "body": "[卡西米尔]地面干员被击倒时离场并召唤整备区最右侧[卡西米尔]干员加入战斗(不改变当前盟约的激活状态)；[卡西米尔]干员开启技能或部署后30秒内攻击时附带攻击力65%的真实伤害",
+        "body": "[卡西米尔]地面干员被击倒时离场并召唤整备区最右侧[卡西米尔]干员加入战斗(不改变当前盟约的激活状态)；[卡西米尔]干员开启技能或部署后30秒内攻击时附带攻击力55%的真实伤害",
         "kind": "members",
         "threshold": 6
       }
     ],
-    "source": "https://nga.178.com/read.php?tid=47877197"
+    "source": "https://ak.hypergryph.com/news/6239"
   },
   "乌萨斯": {
     "thresholds": [
@@ -207,7 +207,7 @@ window.GARRISON_ALLIANCES = {
     "rules": [
       {
         "label": "3莱塔尼亚",
-        "body": "干员和召唤物攻击力+30%+1*层数，场上敌人被击倒时在附近召唤“一个小节”(场上最多存在10个)",
+        "body": "干员和召唤物攻击力+30%+1*层数，场上敌人被击倒时在附近召唤“一个小节”(场上最多存在10个)。“一个小节”和“一个乐部”每秒流失15%生命",
         "kind": "members",
         "threshold": 3
       },
@@ -218,7 +218,7 @@ window.GARRISON_ALLIANCES = {
         "threshold": 6
       }
     ],
-    "source": "https://nga.178.com/read.php?tid=47877197"
+    "source": "https://ak.hypergryph.com/news/6239"
   },
   "精准": {
     "thresholds": [

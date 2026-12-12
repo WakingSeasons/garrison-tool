@@ -1,5 +1,5 @@
-/* 参战干员：可露希尔 Wiki《卫戍协议：规程》，与规程资料核对。
- * 基础档案链接来自 PRTS，职业与分支来自干员档案。资料日期：2026-11-09。
+/* 参战干员：可露希尔 Wiki《卫戍协议：规程》，按客户端 V3_1_1 校正。
+ * 基础档案链接来自 PRTS，职业与分支来自干员档案。资料日期：2026-12-02。
  */
 window.GARRISON_DATA = {
   coreAlliances: ["炎", "萨尔贡", "维多利亚", "谢拉格", "阿戈尔", "叙拉古", "卡西米尔", "乌萨斯", "伊比利亚", "莱塔尼亚"],
@@ -27,13 +27,13 @@ window.GARRISON_DATA = {
       id: "char_127_estell", name: "艾丝黛尔", englishName: "Estelle", tier: 1,
       alliances: ["萨尔贡", "独行"], profession: "近卫", branch: "强攻手", position: "近战位",
       avatar: "./assets/garrison/char_127_estell.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+1（每回合至多叠加2层）" },
-      elite: { text: "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+2（每回合至多叠加4层）" },
+      ordinary: { text: "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+3（每回合至多叠加3层）" },
+      elite: { text: "<战斗中>每次开启技能时使已激活的【萨尔贡】层数+6（每回合至多叠加6层）" },
       profileSource: "https://prts.wiki/w/艾丝黛尔"
     },
     {
       id: "char_143_ghost", name: "幽灵鲨", englishName: "Specter", tier: 1,
-      alliances: ["阿戈尔"], profession: "近卫", branch: "强攻手", position: "近战位",
+      alliances: ["阿戈尔", "不屈"], profession: "近卫", branch: "强攻手", position: "近战位",
       avatar: "./assets/garrison/char_143_ghost.webp", abilityType: "持续叠加",
       ordinary: { text: "<战斗中>部署时使已激活的【阿戈尔】层数+1（每回合至多叠加1层）" },
       elite: { text: "<战斗中>部署时使已激活的【阿戈尔】层数+2（每回合至多叠加2层）" },
@@ -51,16 +51,16 @@ window.GARRISON_DATA = {
       id: "char_185_frncat", name: "慕斯", englishName: "Mousse", tier: 1,
       alliances: ["维多利亚"], profession: "近卫", branch: "术战者", position: "近战位",
       avatar: "./assets/garrison/char_185_frncat.webp", abilityType: "持续叠加",
-      ordinary: { text: "<休整期结束时>使已激活的【维多利亚】层数+1" },
-      elite: { text: "<休整期结束时>使已激活的【维多利亚】层数+2" },
+      ordinary: { text: "<休整期结束时>使已激活的【维多利亚】层数+3" },
+      elite: { text: "<休整期结束时>使已激活的【维多利亚】层数+6" },
       profileSource: "https://prts.wiki/w/慕斯"
     },
     {
       id: "char_199_yak", name: "角峰", englishName: "Matterhorn", tier: 1,
       alliances: ["谢拉格", "坚守"], profession: "重装", branch: "铁卫", position: "近战位",
-      avatar: "./assets/garrison/char_199_yak.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>对每名敌人首次造成伤害时使目标陷入2秒寒冷" },
-      elite: { text: "<战斗中>对每名敌人首次造成伤害时使目标陷入4秒寒冷" },
+      avatar: "./assets/garrison/char_199_yak.webp", abilityType: "单次叠加",
+      ordinary: { text: "<获得时>【谢拉格】层数+1（每次触发后升级，至多叠加8层）" },
+      elite: { text: "<获得时>【谢拉格】层数+1（每次触发后升级，至多叠加8层）" },
       profileSource: "https://prts.wiki/w/角峰"
     },
     {
@@ -75,16 +75,16 @@ window.GARRISON_DATA = {
       id: "char_469_indigo", name: "深靛", englishName: "Indigo", tier: 1,
       alliances: ["伊比利亚"], profession: "术师", branch: "秘术师", position: "远程位",
       avatar: "./assets/garrison/char_469_indigo.webp", abilityType: "持续叠加",
-      ordinary: { text: "<休整期结束时>使已激活的【伊比利亚】层数+2" },
-      elite: { text: "<休整期结束时>使已激活的【伊比利亚】层数+4" },
+      ordinary: { text: "<休整期结束时>使已激活的【伊比利亚】层数+3" },
+      elite: { text: "<休整期结束时>使已激活的【伊比利亚】层数+6" },
       profileSource: "https://prts.wiki/w/深靛"
     },
     {
       id: "char_328_cammou", name: "卡达", englishName: "Click", tier: 1,
-      alliances: ["奥术"], profession: "术师", branch: "驭械术师", position: "远程位",
+      alliances: ["奥术", "灵巧"], profession: "术师", branch: "驭械术师", position: "远程位",
       avatar: "./assets/garrison/char_328_cammou.webp", abilityType: "持续叠加",
-      ordinary: { text: "<休整期结束时>使已激活的【奥术】层数+1" },
-      elite: { text: "<休整期结束时>使已激活的【奥术】层数+2" },
+      ordinary: { text: "<休整期结束时>使已激活的【奥术】【灵巧】层数+1" },
+      elite: { text: "<休整期结束时>使已激活的【奥术】【灵巧】层数+2" },
       profileSource: "https://prts.wiki/w/卡达"
     },
     {
@@ -107,8 +107,8 @@ window.GARRISON_DATA = {
       id: "char_347_jaksel", name: "杰克", englishName: "Jackie", tier: 1,
       alliances: ["突袭"], profession: "近卫", branch: "斗士", position: "近战位",
       avatar: "./assets/garrison/char_347_jaksel.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）" },
-      elite: { text: "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）" },
+      ordinary: { text: "<战斗中>攻击力和生命上限+25%，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）" },
+      elite: { text: "<战斗中>攻击力和生命上限+50%，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）" },
       profileSource: "https://prts.wiki/w/杰克"
     },
     {
@@ -121,18 +121,18 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_325_bison", name: "拜松", englishName: "Bison", tier: 1,
-      alliances: ["炎"], profession: "重装", branch: "铁卫", position: "近战位",
+      alliances: ["炎", "坚守"], profession: "重装", branch: "铁卫", position: "近战位",
       avatar: "./assets/garrison/char_325_bison.webp", abilityType: "单次叠加",
-      ordinary: { text: "<获得时>【炎】层数+2" },
-      elite: { text: "<获得时>【炎】层数+4" },
+      ordinary: { text: "<获得时>【炎】【坚守】层数+2" },
+      elite: { text: "<获得时>【炎】【坚守】层数+4" },
       profileSource: "https://prts.wiki/w/拜松"
     },
     {
       id: "char_4041_chnut", name: "褐果", englishName: "Chestnut", tier: 1,
       alliances: ["聚合"], profession: "医疗", branch: "行医", position: "远程位",
-      avatar: "./assets/garrison/char_4041_chnut.webp", abilityType: "单次叠加",
-      ordinary: { text: "<获得时>【聚合】层数+2" },
-      elite: { text: "<获得时>【聚合】层数+4" },
+      avatar: "./assets/garrison/char_4041_chnut.webp", abilityType: "整备能力",
+      ordinary: { text: "<售出时>下回合额外获得1资金" },
+      elite: { text: "<售出时>下回合额外获得2资金" },
       profileSource: "https://prts.wiki/w/褐果"
     },
     {
@@ -145,34 +145,42 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_219_meteo", name: "陨星", englishName: "Meteorite", tier: 1,
-      alliances: ["迅捷"], profession: "狙击", branch: "炮手", position: "远程位",
+      alliances: ["迅捷", "灵巧"], profession: "狙击", branch: "炮手", position: "远程位",
       avatar: "./assets/garrison/char_219_meteo.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>每次开启技能时使已激活的【迅捷】层数+1（每回合至多叠加2层）" },
-      elite: { text: "<战斗中>每次开启技能时使已激活的【迅捷】层数+2（每回合至多叠加4层）" },
+      ordinary: { text: "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数+1（每回合至多叠加2层）" },
+      elite: { text: "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数+2（每回合至多叠加4层）" },
       profileSource: "https://prts.wiki/w/陨星"
     },
     {
       id: "char_140_whitew", name: "拉普兰德", englishName: "Lappland", tier: 1,
-      alliances: ["叙拉古"], profession: "近卫", branch: "领主", position: "近战位",
+      alliances: ["叙拉古", "独行"], profession: "近卫", branch: "领主", position: "近战位",
       avatar: "./assets/garrison/char_140_whitew.webp", abilityType: "单次叠加",
-      ordinary: { text: "<获得时>【叙拉古】层数+2" },
-      elite: { text: "<获得时>【叙拉古】层数+4" },
+      ordinary: { text: "<获得时>【叙拉古】层数+3" },
+      elite: { text: "<获得时>【叙拉古】层数+6" },
       profileSource: "https://prts.wiki/w/拉普兰德"
     },
     {
       id: "char_183_skgoat", name: "地灵", englishName: "Earthspirit", tier: 1,
       alliances: ["莱塔尼亚", "独行"], profession: "辅助", branch: "凝滞师", position: "远程位",
       avatar: "./assets/garrison/char_183_skgoat.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+1（每回合至多叠加1层）" },
-      elite: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+2（每回合至多叠加2层）" },
+      ordinary: { text: "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数+2（每回合至多叠加4层）" },
+      elite: { text: "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数+4（每回合至多叠加8层）" },
       profileSource: "https://prts.wiki/w/地灵"
     },
     {
+      id: "char_4169_caledo", name: "镜匠", englishName: "Caleido", tier: 1,
+      alliances: ["协防干员"], profession: "重装", branch: "本源铁卫", position: "近战位",
+      avatar: "./assets/garrison/char_4169_caledo.webp", abilityType: "持续叠加",
+      ordinary: { text: "<休整期结束时>使已激活的附加盟约层数+1" },
+      elite: { text: "<休整期结束时>使已激活的附加盟约层数+1（此干员在整备区也生效）" },
+      profileSource: "https://prts.wiki/w/镜匠"
+    },
+    {
       id: "char_499_kaitou", name: "折光", englishName: "Diamante", tier: 2,
-      alliances: ["莱塔尼亚"], profession: "术师", branch: "本源术师", position: "远程位",
+      alliances: ["莱塔尼亚", "精准"], profession: "术师", branch: "本源术师", position: "远程位",
       avatar: "./assets/garrison/char_499_kaitou.webp", abilityType: "持续叠加",
-      ordinary: { text: "<休整期结束时>使已激活的【莱塔尼亚】层数+4" },
-      elite: { text: "<休整期结束时>使已激活的【莱塔尼亚】层数+8" },
+      ordinary: { text: "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数+3" },
+      elite: { text: "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数+6" },
       profileSource: "https://prts.wiki/w/折光"
     },
     {
@@ -187,8 +195,8 @@ window.GARRISON_DATA = {
       id: "char_381_bubble", name: "泡泡", englishName: "Bubble", tier: 2,
       alliances: ["萨尔贡", "坚守"], profession: "重装", branch: "铁卫", position: "近战位",
       avatar: "./assets/garrison/char_381_bubble.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+2（每回合至多叠加4层）" },
-      elite: { text: "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+4（每回合至多叠加8层）" },
+      ordinary: { text: "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+5（每回合至多叠加5层）" },
+      elite: { text: "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数+10（每回合至多叠加10层）" },
       profileSource: "https://prts.wiki/w/泡泡"
     },
     {
@@ -219,16 +227,16 @@ window.GARRISON_DATA = {
       id: "char_4031_liesel", name: "复奏", englishName: "Ripresa", tier: 2,
       alliances: ["莱塔尼亚", "叙拉古", "奇迹"], profession: "术师", branch: "扩散术师", position: "远程位",
       avatar: "./assets/garrison/char_4031_liesel.webp", abilityType: "持续叠加",
-      ordinary: { text: "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+2（此干员在整备区也生效）" },
-      elite: { text: "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数+4（此干员在整备区也生效）" },
+      ordinary: { text: "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数+3（此干员在整备区也生效）" },
+      elite: { text: "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数+6（此干员在整备区也生效）" },
       profileSource: "https://prts.wiki/w/复奏"
     },
     {
       id: "char_346_aosta", name: "奥斯塔", englishName: "Aosta", tier: 2,
       alliances: ["叙拉古"], profession: "狙击", branch: "散射手", position: "远程位",
       avatar: "./assets/garrison/char_346_aosta.webp", abilityType: "整备能力",
-      ordinary: { text: "<获得时>获得一次免费刷新" },
-      elite: { text: "<获得时>获得两次免费刷新" },
+      ordinary: { text: "<获得时>获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）" },
+      elite: { text: "<获得时>获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）" },
       profileSource: "https://prts.wiki/w/奥斯塔"
     },
     {
@@ -243,8 +251,8 @@ window.GARRISON_DATA = {
       id: "char_4114_harold", name: "哈洛德", englishName: "Harold", tier: 2,
       alliances: ["维多利亚", "谢拉格"], profession: "医疗", branch: "行医", position: "远程位",
       avatar: "./assets/garrison/char_4114_harold.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%" },
-      elite: { text: "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%" },
+      ordinary: { text: "<获得时>自身所属盟约层数+4（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+1%" },
+      elite: { text: "<获得时>自身所属盟约层数+8（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力+2%" },
       profileSource: "https://prts.wiki/w/哈洛德"
     },
     {
@@ -275,8 +283,8 @@ window.GARRISON_DATA = {
       id: "char_1027_greyy2", name: "承曦格雷伊", englishName: "Greyy the Lightningbearer", tier: 2,
       alliances: ["精准", "灵巧"], profession: "狙击", branch: "投掷手", position: "远程位",
       avatar: "./assets/garrison/char_1027_greyy2.webp", abilityType: "整备能力",
-      ordinary: { text: "<获得时>获得一件精准狙击镜" },
-      elite: { text: "<获得时>获得两件精准狙击镜" },
+      ordinary: { text: "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌" },
+      elite: { text: "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌，重复一次" },
       profileSource: "https://prts.wiki/w/承曦格雷伊"
     },
     {
@@ -290,9 +298,9 @@ window.GARRISON_DATA = {
     {
       id: "char_337_utage", name: "宴", englishName: "Utage", tier: 2,
       alliances: ["不屈"], profession: "近卫", branch: "武者", position: "近战位",
-      avatar: "./assets/garrison/char_337_utage.webp", abilityType: "单次叠加",
-      ordinary: { text: "<获得时>【不屈】层数+4" },
-      elite: { text: "<获得时>【不屈】层数+8" },
+      avatar: "./assets/garrison/char_337_utage.webp", abilityType: "整备能力",
+      ordinary: { text: "<休整期结束时>自身售出价格+1（自身售出价格至多为3）" },
+      elite: { text: "<休整期结束时>自身售出价格+2（自身售出价格至多为6）" },
       profileSource: "https://prts.wiki/w/宴"
     },
     {
@@ -302,14 +310,6 @@ window.GARRISON_DATA = {
       ordinary: { text: "<休整期结束时>使自身及身前一格干员已激活的盟约层数+2" },
       elite: { text: "<休整期结束时>使自身及身前一格干员已激活的盟约层数+4" },
       profileSource: "https://prts.wiki/w/渡桥"
-    },
-    {
-      id: "char_4221_ju", name: "矩", englishName: "Ju", tier: 2,
-      alliances: ["炎"], profession: "狙击", branch: "攻城手", position: "远程位",
-      avatar: "./assets/garrison/char_4221_ju.webp", abilityType: "单次叠加",
-      ordinary: { text: "<获得时>获得等同于当前调度中心等级的【炎】层数" },
-      elite: { text: "<获得时>获得等同于当前调度中心等级两倍的【炎】层数" },
-      profileSource: "https://prts.wiki/w/矩"
     },
     {
       id: "char_274_astesi", name: "星极", englishName: "Astesia", tier: 2,
@@ -329,7 +329,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_195_glassb", name: "真理", englishName: "Истина", tier: 2,
-      alliances: ["乌萨斯"], profession: "辅助", branch: "凝滞师", position: "远程位",
+      alliances: ["乌萨斯", "奥术"], profession: "辅助", branch: "凝滞师", position: "远程位",
       avatar: "./assets/garrison/char_195_glassb.webp", abilityType: "整备能力",
       ordinary: { text: "购买价格为1" },
       elite: { text: "购买价格为1" },
@@ -338,14 +338,14 @@ window.GARRISON_DATA = {
     {
       id: "char_333_sidero", name: "铸铁", englishName: "Sideroca", tier: 2,
       alliances: ["突袭"], profession: "近卫", branch: "术战者", position: "近战位",
-      avatar: "./assets/garrison/char_333_sidero.webp", abilityType: "持续叠加",
-      ordinary: { text: "<休整期结束时>使已激活的【突袭】层数+3" },
-      elite: { text: "<休整期结束时>使已激活的【突袭】层数+6" },
+      avatar: "./assets/garrison/char_333_sidero.webp", abilityType: "整备能力",
+      ordinary: { text: "售出价格为2" },
+      elite: { text: "售出价格为4" },
       profileSource: "https://prts.wiki/w/铸铁"
     },
     {
       id: "char_135_halo", name: "星源", englishName: "Astgenne", tier: 2,
-      alliances: ["助力"], profession: "术师", branch: "链术师", position: "远程位",
+      alliances: ["助力", "奇迹"], profession: "术师", branch: "链术师", position: "远程位",
       avatar: "./assets/garrison/char_135_halo.webp", abilityType: "持续叠加",
       ordinary: { text: "<休整期结束时>使当前已激活且层数最多的盟约层数+2（此干员在整备区也生效）" },
       elite: { text: "<休整期结束时>使当前已激活且层数最多的盟约层数+4（此干员在整备区也生效）" },
@@ -358,6 +358,14 @@ window.GARRISON_DATA = {
       ordinary: { text: "<战斗中>每击倒一名敌人或我方干员使已激活的【阿戈尔】【助力】层数+3（每回合至多叠加9层）" },
       elite: { text: "<战斗中>每击倒一名敌人或我方干员使已激活的【阿戈尔】【助力】层数+6（每回合至多叠加18层）" },
       profileSource: "https://prts.wiki/w/安哲拉"
+    },
+    {
+      id: "char_4078_bdhkgt", name: "截云", englishName: "Jieyun", tier: 2,
+      alliances: ["炎", "精准"], profession: "狙击", branch: "炮手", position: "远程位",
+      avatar: "./assets/garrison/char_4078_bdhkgt.webp", abilityType: "单次叠加",
+      ordinary: { text: "<获得时>获得等同于当前调度中心等级的【炎】层数" },
+      elite: { text: "<获得时>获得等同于当前调度中心等级两倍的【炎】层数" },
+      profileSource: "https://prts.wiki/w/截云"
     },
     {
       id: "char_4047_pianst", name: "车尔尼", englishName: "Czerny", tier: 3,
@@ -385,7 +393,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_4066_highmo", name: "海沫", englishName: "Highmore", tier: 3,
-      alliances: ["伊比利亚", "不屈"], profession: "近卫", branch: "收割者", position: "近战位",
+      alliances: ["伊比利亚", "灵巧"], profession: "近卫", branch: "收割者", position: "近战位",
       avatar: "./assets/garrison/char_4066_highmo.webp", abilityType: "整备能力",
       ordinary: { text: "<休整期结束时>自身售出价格+1（自身售出价格至多为4）" },
       elite: { text: "<休整期结束时>自身售出价格+2（自身售出价格至多为8）" },
@@ -411,9 +419,9 @@ window.GARRISON_DATA = {
     {
       id: "char_422_aurora", name: "极光", englishName: "Aurora", tier: 3,
       alliances: ["谢拉格"], profession: "重装", branch: "决战者", position: "近战位",
-      avatar: "./assets/garrison/char_422_aurora.webp", abilityType: "单次叠加",
-      ordinary: { text: "<获得时> 【谢拉格】层数+1（每次触发后升级，至多叠加12层）" },
-      elite: { text: "<获得时> 【谢拉格】层数+1（每次触发后升级，至多叠加12层）" },
+      avatar: "./assets/garrison/char_422_aurora.webp", abilityType: "作战能力",
+      ordinary: { text: "<战斗中>对每名敌人首次造成伤害时使目标陷入4秒寒冷" },
+      elite: { text: "<战斗中>对每名敌人首次造成伤害时使目标陷入8秒寒冷" },
       profileSource: "https://prts.wiki/w/极光"
     },
     {
@@ -426,7 +434,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_174_slbell", name: "初雪", englishName: "Pramanix", tier: 3,
-      alliances: ["谢拉格", "协防干员"], profession: "辅助", branch: "削弱者", position: "远程位",
+      alliances: ["谢拉格", "协防干员", "迅捷"], profession: "辅助", branch: "削弱者", position: "远程位",
       avatar: "./assets/garrison/char_174_slbell.webp", abilityType: "持续叠加",
       ordinary: { text: "<战斗中>攻击范围内每有一名敌人进入冻结使已激活的【谢拉格】层数+1（每回合至多叠加16层）" },
       elite: { text: "<战斗中>攻击范围内每有一名敌人进入冻结使已激活的【谢拉格】层数+2（每回合至多叠加32层）" },
@@ -459,9 +467,9 @@ window.GARRISON_DATA = {
     {
       id: "char_4026_vulpis", name: "忍冬", englishName: "Vulpisfoglia", tier: 3,
       alliances: ["叙拉古", "迅捷"], profession: "先锋", branch: "尖兵", position: "近战位",
-      avatar: "./assets/garrison/char_4026_vulpis.webp", abilityType: "整备能力",
-      ordinary: { text: "<获得时> 获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）" },
-      elite: { text: "<获得时> 获得1次免费刷新（触发2次后升级，至多获得3次免费刷新）" },
+      avatar: "./assets/garrison/char_4026_vulpis.webp", abilityType: "单次叠加",
+      ordinary: { text: "<获得时>自身所属盟约层数+6（无需激活盟约）" },
+      elite: { text: "<获得时>自身所属盟约层数+12（无需激活盟约）" },
       profileSource: "https://prts.wiki/w/忍冬"
     },
     {
@@ -514,14 +522,6 @@ window.GARRISON_DATA = {
       profileSource: "https://prts.wiki/w/罗比菈塔"
     },
     {
-      id: "char_455_nothin", name: "乌有", englishName: "Mr.Nothing", tier: 3,
-      alliances: ["炎"], profession: "特种", branch: "行商", position: "近战位",
-      avatar: "./assets/garrison/char_455_nothin.webp", abilityType: "整备能力",
-      ordinary: { text: "<获得时>获得一枚“盟约之币”" },
-      elite: { text: "<获得时>获得两枚“盟约之币”" },
-      profileSource: "https://prts.wiki/w/乌有"
-    },
-    {
       id: "char_1036_fang2", name: "历阵锐枪芬", englishName: "Fang the Fire-sharpened", tier: 3,
       alliances: ["卡西米尔", "远见"], profession: "先锋", branch: "冲锋手", position: "近战位",
       avatar: "./assets/garrison/char_1036_fang2.webp", abilityType: "作战能力",
@@ -570,11 +570,19 @@ window.GARRISON_DATA = {
       profileSource: "https://prts.wiki/w/青枳"
     },
     {
+      id: "char_308_swire", name: "诗怀雅", englishName: "Swire", tier: 3,
+      alliances: ["炎"], profession: "近卫", branch: "教官", position: "近战位",
+      avatar: "./assets/garrison/char_308_swire.webp", abilityType: "整备能力",
+      ordinary: { text: "<获得时>获得一枚“盟约之币”" },
+      elite: { text: "<获得时>获得两枚“盟约之币”" },
+      profileSource: "https://prts.wiki/w/诗怀雅"
+    },
+    {
       id: "char_4046_ebnhlz", name: "黑键", englishName: "Ebenholz", tier: 4,
-      alliances: ["莱塔尼亚", "精准"], profession: "术师", branch: "秘术师", position: "远程位",
+      alliances: ["莱塔尼亚"], profession: "术师", branch: "秘术师", position: "远程位",
       avatar: "./assets/garrison/char_4046_ebnhlz.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【精准】层数+1（每回合至多叠加8层）" },
-      elite: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【精准】层数+2（每回合至多叠加16层）" },
+      ordinary: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+1（每回合至多叠加14层）" },
+      elite: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数+2（每回合至多叠加28层）" },
       profileSource: "https://prts.wiki/w/黑键"
     },
     {
@@ -595,7 +603,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_4226_veen", name: "维伊", englishName: "Вий", tier: 4,
-      alliances: ["乌萨斯", "奥术"], profession: "术师", branch: "秘术师", position: "远程位",
+      alliances: ["乌萨斯"], profession: "术师", branch: "秘术师", position: "远程位",
       avatar: "./assets/garrison/char_4226_veen.webp", abilityType: "作战能力",
       ordinary: { text: "<战斗中>【乌萨斯】每叠加2层，本干员攻击速度+1" },
       elite: { text: "<战斗中>【乌萨斯】每叠加1层，本干员攻击速度+1" },
@@ -619,7 +627,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_2026_yu", name: "余", englishName: "Yu", tier: 4,
-      alliances: ["炎", "坚守"], profession: "重装", branch: "本源铁卫", position: "近战位",
+      alliances: ["炎"], profession: "重装", branch: "本源铁卫", position: "近战位",
       avatar: "./assets/garrison/char_2026_yu.webp", abilityType: "持续叠加",
       ordinary: { text: "<战斗中>周围八格每有一名敌人触发元素损伤爆发使自身已激活的盟约层数+1（每回合至多叠加8层）" },
       elite: { text: "<战斗中>周围八格每有一名敌人触发元素损伤爆发使自身已激活的盟约层数+2（每回合至多叠加16层）" },
@@ -629,13 +637,13 @@ window.GARRISON_DATA = {
       id: "char_416_zumama", name: "森蚺", englishName: "Eunectes", tier: 4,
       alliances: ["萨尔贡", "不屈"], profession: "重装", branch: "决战者", position: "近战位",
       avatar: "./assets/garrison/char_416_zumama.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+4（每回合至多叠加12层）" },
-      elite: { text: "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+8（每回合至多叠加24层）" },
+      ordinary: { text: "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+6（每回合至多叠加12层）" },
+      elite: { text: "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+12（每回合至多叠加24层）" },
       profileSource: "https://prts.wiki/w/森蚺"
     },
     {
       id: "char_206_gnosis", name: "灵知", englishName: "Gnosis", tier: 4,
-      alliances: ["谢拉格", "迅捷"], profession: "辅助", branch: "削弱者", position: "远程位",
+      alliances: ["谢拉格"], profession: "辅助", branch: "削弱者", position: "远程位",
       avatar: "./assets/garrison/char_206_gnosis.webp", abilityType: "整备能力",
       ordinary: { text: "<获得时>获得一次特殊刷新，下次刷新至少出现一名谢拉格干员" },
       elite: { text: "<获得时>获得一次特殊刷新，下次刷新至少出现两名谢拉格干员" },
@@ -643,7 +651,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_1023_ghost2", name: "归溟幽灵鲨", englishName: "Specter the Unchained", tier: 4,
-      alliances: ["阿戈尔", "不屈"], profession: "特种", branch: "傀儡师", position: "近战位",
+      alliances: ["阿戈尔"], profession: "特种", branch: "傀儡师", position: "近战位",
       avatar: "./assets/garrison/char_1023_ghost2.webp", abilityType: "作战能力",
       ordinary: { text: "<战斗中>自身被击倒或与替身发生替换时使周围八格的【阿戈尔】干员回复5点技力" },
       elite: { text: "<战斗中>自身被击倒或与替身发生替换时使周围八格的【阿戈尔】干员回复10点技力" },
@@ -700,17 +708,17 @@ window.GARRISON_DATA = {
     {
       id: "char_113_cqbw", name: "W", englishName: "W", tier: 4,
       alliances: ["迅捷"], profession: "狙击", branch: "炮手", position: "远程位",
-      avatar: "./assets/garrison/char_113_cqbw.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>【迅捷】每叠加3层，本干员攻击力+1%" },
-      elite: { text: "<战斗中>【迅捷】每叠加3层，本干员攻击力+2%" },
+      avatar: "./assets/garrison/char_113_cqbw.webp", abilityType: "持续叠加",
+      ordinary: { text: "<休整期结束时>使已激活的【迅捷】层数+12" },
+      elite: { text: "<休整期结束时>使已激活的【迅捷】层数+24" },
       profileSource: "https://prts.wiki/w/W"
     },
     {
       id: "char_4027_heyak", name: "霍尔海雅", englishName: "Ho'olheyak", tier: 4,
       alliances: ["奥术", "精准"], profession: "术师", branch: "中坚术师", position: "远程位",
       avatar: "./assets/garrison/char_4027_heyak.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>每次开启技能时使自身已激活的盟约层数+4（每场战斗至多叠加12层）" },
-      elite: { text: "<战斗中>每次开启技能时使自身已激活的盟约层数+8（每场战斗至多叠加24层）" },
+      ordinary: { text: "<战斗中>每次开启技能时使自身已激活的盟约层数+4（每场战斗至多叠加8层）" },
+      elite: { text: "<战斗中>每次开启技能时使自身已激活的盟约层数+8（每场战斗至多叠加16层）" },
       profileSource: "https://prts.wiki/w/霍尔海雅"
     },
     {
@@ -803,18 +811,18 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_4009_irene", name: "艾丽妮", englishName: "Irene", tier: 5,
-      alliances: ["伊比利亚"], profession: "近卫", branch: "剑豪", position: "近战位",
+      alliances: ["伊比利亚", "独行"], profession: "近卫", branch: "剑豪", position: "近战位",
       avatar: "./assets/garrison/char_4009_irene.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>周围12格每有一名敌人被击倒自身回复3点技力" },
-      elite: { text: "<战斗中>周围12格每有一名敌人被击倒自身回复6点技力" },
+      ordinary: { text: "<战斗中>【伊比利亚】每叠加2层，本干员攻击力+1%" },
+      elite: { text: "<战斗中>【伊比利亚】每叠加1层，本干员攻击力+1%" },
       profileSource: "https://prts.wiki/w/艾丽妮"
     },
     {
       id: "char_293_thorns", name: "棘刺", englishName: "Thorns", tier: 5,
       alliances: ["伊比利亚", "奥术"], profession: "近卫", branch: "领主", position: "近战位",
       avatar: "./assets/garrison/char_293_thorns.webp", abilityType: "持续叠加",
-      ordinary: { text: "<休整期结束时>使已激活的【伊比利亚】叠加等同于场上所有干员售出价格的层数（每回合至多叠加12层）" },
-      elite: { text: "<休整期结束时>使已激活的【伊比利亚】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加24层）" },
+      ordinary: { text: "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格的层数（每回合至多叠加16层）" },
+      elite: { text: "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加32层）" },
       profileSource: "https://prts.wiki/w/棘刺"
     },
     {
@@ -846,8 +854,8 @@ window.GARRISON_DATA = {
       id: "char_1045_svash2", name: "凛御银灰", englishName: "SilverAsh the Reignfrost", tier: 5,
       alliances: ["谢拉格", "灵巧", "投资人"], profession: "先锋", branch: "策士", position: "近战位",
       avatar: "./assets/garrison/char_1045_svash2.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+75%" },
-      elite: { text: "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+150%" },
+      ordinary: { text: "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+75%" },
+      elite: { text: "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限+150%" },
       profileSource: "https://prts.wiki/w/凛御银灰"
     },
     {
@@ -876,7 +884,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_358_lisa", name: "铃兰", englishName: "Suzuran", tier: 5,
-      alliances: ["叙拉古"], profession: "辅助", branch: "凝滞师", position: "远程位",
+      alliances: ["叙拉古", "聚合"], profession: "辅助", branch: "凝滞师", position: "远程位",
       avatar: "./assets/garrison/char_358_lisa.webp", abilityType: "特异化",
       ordinary: { text: "<进入休整期时>触发身前一格的其他干员的“获得时”类效果" },
       elite: { text: "<进入休整期时>触发身前两格的其他干员的“获得时”类效果" },
@@ -886,8 +894,8 @@ window.GARRISON_DATA = {
       id: "char_4037_demetr", name: "贝洛内", englishName: "Bellone", tier: 5,
       alliances: ["叙拉古", "突袭"], profession: "近卫", branch: "斗士", position: "近战位",
       avatar: "./assets/garrison/char_4037_demetr.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>【叙拉古】【突袭】每叠加3层，本干员攻击力+1%" },
-      elite: { text: "<战斗中>【叙拉古】【突袭】每叠加3层，本干员攻击力+2%" },
+      ordinary: { text: "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力+1%" },
+      elite: { text: "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力+2%" },
       profileSource: "https://prts.wiki/w/贝洛内"
     },
     {
@@ -909,9 +917,9 @@ window.GARRISON_DATA = {
     {
       id: "char_4010_etlchi", name: "隐德来希", englishName: "Entelechia", tier: 5,
       alliances: ["灵巧", "不屈"], profession: "近卫", branch: "收割者", position: "近战位",
-      avatar: "./assets/garrison/char_4010_etlchi.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>【灵巧】【不屈】每叠加3层，本干员攻击力+1%" },
-      elite: { text: "<战斗中>【灵巧】【不屈】每叠加3层，本干员攻击力+2%" },
+      avatar: "./assets/garrison/char_4010_etlchi.webp", abilityType: "持续叠加",
+      ordinary: { text: "<休整期结束时>使自身已激活的盟约层数+12" },
+      elite: { text: "<休整期结束时>使自身已激活的盟约层数+24" },
       profileSource: "https://prts.wiki/w/隐德来希"
     },
     {
@@ -924,7 +932,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_1047_halo2", name: "溯光星源", englishName: "Astgenne the Lightchaser", tier: 5,
-      alliances: ["奥术"], profession: "辅助", branch: "凝滞师", position: "远程位",
+      alliances: ["奥术", "迅捷"], profession: "辅助", branch: "凝滞师", position: "远程位",
       avatar: "./assets/garrison/char_1047_halo2.webp", abilityType: "持续叠加",
       ordinary: { text: "<休整期结束时> 本回合每消耗3资金，使已激活的【奥术】层数+2（每回合至多叠加18层）" },
       elite: { text: "<休整期结束时> 本回合每消耗3资金，使已激活的【奥术】层数+4（每回合至多叠加36层）" },
@@ -933,9 +941,9 @@ window.GARRISON_DATA = {
     {
       id: "char_322_lmlee", name: "老鲤", englishName: "Lee", tier: 5,
       alliances: ["投资人", "炎"], profession: "特种", branch: "行商", position: "近战位",
-      avatar: "./assets/garrison/char_322_lmlee.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>【炎】【投资人】每叠加3层，本干员攻击力+1%" },
-      elite: { text: "<战斗中>【炎】【投资人】每叠加3层，本干员攻击力+2%" },
+      avatar: "./assets/garrison/char_322_lmlee.webp", abilityType: "整备能力",
+      ordinary: { text: "<休整期结束时>使下个休整期额外获得1资金（此特质在整备区也生效）" },
+      elite: { text: "<休整期结束时>使下个休整期额外获得2资金（此特质在整备区也生效）" },
       profileSource: "https://prts.wiki/w/老鲤"
     },
     {
@@ -966,16 +974,16 @@ window.GARRISON_DATA = {
       id: "char_420_flamtl", name: "焰尾", englishName: "Flametail", tier: 5,
       alliances: ["卡西米尔", "迅捷"], profession: "先锋", branch: "尖兵", position: "近战位",
       avatar: "./assets/garrison/char_420_flamtl.webp", abilityType: "持续叠加",
-      ordinary: { text: "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】【迅捷】层数+1" },
-      elite: { text: "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】【迅捷】层数+2" },
+      ordinary: { text: "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数+2，【迅捷】层数+1" },
+      elite: { text: "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数+4，【迅捷】层数+2" },
       profileSource: "https://prts.wiki/w/焰尾"
     },
     {
       id: "char_4244_tocka", name: "冻河", englishName: "Тоска", tier: 5,
       alliances: ["乌萨斯", "迅捷"], profession: "辅助", branch: "游击手", position: "远程位",
       avatar: "./assets/garrison/char_4244_tocka.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数+1（每场战斗至多叠加16层）" },
-      elite: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数+2（每场战斗至多叠加32层）" },
+      ordinary: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数+1（每场战斗至多叠加16层），【迅捷】层数+1（每场战斗至多叠加8层）" },
+      elite: { text: "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数+2（每场战斗至多叠加32层），【迅捷】层数+2（每场战斗至多叠加16层）" },
       profileSource: "https://prts.wiki/w/冻河"
     },
     {
@@ -990,8 +998,8 @@ window.GARRISON_DATA = {
       id: "char_1039_thorn2", name: "引星棘刺", englishName: "Thorns the Lodestar", tier: 6,
       alliances: ["伊比利亚", "迅捷"], profession: "特种", branch: "炼金师", position: "远程位",
       avatar: "./assets/garrison/char_1039_thorn2.webp", abilityType: "持续叠加",
-      ordinary: { text: "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+12" },
-      elite: { text: "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+24" },
+      ordinary: { text: "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+16" },
+      elite: { text: "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数+32" },
       profileSource: "https://prts.wiki/w/引星棘刺"
     },
     {
@@ -1029,7 +1037,7 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_1038_whitw2", name: "荒芜拉普兰德", englishName: "Lappland the Decadenza", tier: 6,
-      alliances: ["叙拉古"], profession: "术师", branch: "驭械术师", position: "远程位",
+      alliances: ["叙拉古", "奥术"], profession: "术师", branch: "驭械术师", position: "远程位",
       avatar: "./assets/garrison/char_1038_whitw2.webp", abilityType: "持续叠加",
       ordinary: { text: "<战斗中>每击倒一名敌人使已激活的【叙拉古】层数+2（每场战斗至多叠加20层）\n（晋升为精锐状态时，使所有【叙拉古】干员获得此效果）" },
       elite: { text: "<战斗中>所有【叙拉古】干员每击倒一名敌人使已激活的【叙拉古】层数+4（每场战斗至多叠加40层）" },
@@ -1088,16 +1096,16 @@ window.GARRISON_DATA = {
       id: "char_350_surtr", name: "史尔特尔", englishName: "Surtr", tier: 6,
       alliances: ["突袭", "不屈"], profession: "近卫", branch: "术战者", position: "近战位",
       avatar: "./assets/garrison/char_350_surtr.webp", abilityType: "持续叠加",
-      ordinary: { text: "<战斗中>每击倒一名敌人使已激活的【突袭】【不屈】层数+4（每回合至多叠加16层）" },
-      elite: { text: "<战斗中>每击倒一名敌人使已激活的【突袭】【不屈】层数+8（每回合至多叠加32层）" },
+      ordinary: { text: "<战斗中>部署时使已激活的【突袭】【不屈】层数+4（每回合至多叠加16层）" },
+      elite: { text: "<战斗中>部署时使已激活的【突袭】【不屈】层数+8（每回合至多叠加32层）" },
       profileSource: "https://prts.wiki/w/史尔特尔"
     },
     {
       id: "char_4116_blkkgt", name: "锏", englishName: "Degenbrecher", tier: 6,
       alliances: ["卡西米尔", "谢拉格", "莱塔尼亚"], profession: "近卫", branch: "剑豪", position: "近战位",
-      avatar: "./assets/garrison/char_4116_blkkgt.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>【卡西米尔】【谢拉格】【莱塔尼亚】每叠加6层，本干员技力自然回复速度+0.01/秒，生命上限+1%" },
-      elite: { text: "<战斗中>【卡西米尔】【谢拉格】【莱塔尼亚】每叠加3层，本干员技力自然回复速度+0.01/秒，生命上限+1%" },
+      avatar: "./assets/garrison/char_4116_blkkgt.webp", abilityType: "单次叠加",
+      ordinary: { text: "<获得时>自身所属盟约层数+8（无需激活盟约）\n<战斗中>部署时使自身已激活的盟约层数+8（每场战斗至多叠加24层）" },
+      elite: { text: "<获得时>自身所属盟约层数+16（无需激活盟约）\n<战斗中>部署时使自身已激活的盟约层数+16（每场战斗至多叠加48层）" },
       profileSource: "https://prts.wiki/w/锏"
     },
     {
@@ -1127,10 +1135,10 @@ window.GARRISON_DATA = {
     },
     {
       id: "char_4193_lemuen", name: "蕾缪安", englishName: "Lemuen", tier: 6,
-      alliances: ["精准"], profession: "狙击", branch: "神射手", position: "远程位",
+      alliances: ["精准", "迅捷"], profession: "狙击", branch: "神射手", position: "远程位",
       avatar: "./assets/garrison/char_4193_lemuen.webp", abilityType: "作战能力",
-      ordinary: { text: "<战斗中>【精准】每叠加4层，本干员技力自然回复速度+0.01/秒" },
-      elite: { text: "<战斗中>【精准】每叠加2层，本干员技力自然回复速度+0.01/秒" },
+      ordinary: { text: "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力+1%" },
+      elite: { text: "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力+2%" },
       profileSource: "https://prts.wiki/w/蕾缪安"
     },
     {
@@ -1188,22 +1196,22 @@ window.GARRISON_DATA = {
       ordinary: { text: "<战斗开始时>在场有 6 名不同的炎干员时，策略收集其部分属性召唤 1 只炎佑。达到 9 名时改为召唤 2 只。" }
     },
     {
-      id: "special_snow_giant", name: "雪山巨人", tier: "special",
+      id: "special_snow_giant", name: "“不眠雪山”", englishName: "雪山巨人", tier: "special",
       alliances: ["谢拉格"], abilityType: "作战能力", rosterEligible: false,
-      sourceNote: "谢拉格 6 人档",
-      ordinary: { text: "<战斗开始时>由谢拉格盟约召唤，在巨人和雪山形态间切换，攻击力和生命值随谢拉格层数提高。" }
+      sourceNote: "耶拉策略 · 不融信念 · 6 谢拉格",
+      ordinary: { text: "<战斗开始时>选择耶拉策略后由6名不同的谢拉格干员召唤，在巨人和雪山形态间切换，攻击力和生命值随谢拉格层数提高。" }
     },
     {
       id: "special_leithanien_motif", name: "“一个小节”", tier: "special",
       alliances: ["莱塔尼亚"], abilityType: "作战能力", rosterEligible: false,
       sourceNote: "莱塔尼亚 3 人档",
-      ordinary: { text: "<战斗中>场上敌人被击倒时在附近召唤，3 人档场上最多存在 10 个莱塔尼亚召唤物。" }
+      ordinary: { text: "<战斗中>场上敌人被击倒时在附近召唤，3 人档场上最多存在 10 个莱塔尼亚召唤物。每秒流失15%生命。" }
     },
     {
       id: "special_leithanien_ensemble", name: "“一个乐部”", tier: "special",
       alliances: ["莱塔尼亚"], abilityType: "作战能力", rosterEligible: false,
       sourceNote: "莱塔尼亚 6 人档",
-      ordinary: { text: "<战斗中>有概率替代一个小节被召唤，在场时为莱塔尼亚干员提供 20 攻速。6 人档场上最多存在 20 个莱塔尼亚召唤物。" }
+      ordinary: { text: "<战斗中>有概率替代一个小节被召唤，在场时为莱塔尼亚干员提供 20 攻速。6 人档场上最多存在 20 个莱塔尼亚召唤物。每秒流失15%生命。" }
     }
   ],
   modeSource: "https://closure.wiki/zh-cn/stronghold-protocol/3"

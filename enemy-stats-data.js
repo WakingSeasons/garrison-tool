@@ -1,4 +1,5 @@
-/* Terminal stats: 路标档案馆 https://www.lubiao.wiki/tools/garrison-spawn-preview
+/* Shared HP: V3_1_1 bossInfoDict / mode_multi_abyss (2026-12-02).
+ * Other terminal stats: 路标档案馆 https://www.lubiao.wiki/tools/garrison-spawn-preview
  * 规程·序列I snapshot generated 2026-11-11 00:08 (DQTTtovG.js).
  * Base stats and movement/interval: act3autochess-v3_1 enemy records.
  * Base rows: level, HP, attack, defense, RES, base attack interval, move speed, weight, goal-life cost.
@@ -8,6 +9,7 @@
  */
 window.GARRISON_ENEMY_STATS = {
   base: {
+    "enemy_1401_pogpro_2": [0,3500,380,100,20,1.4,1.9,0,1],
     "enemy_1045_hammer": [0,10000,1000,1000,0,3.5,0.5,4,1],
     "enemy_1010_demon": [0,7500,600,230,50,2,0.85,2,1],
     "enemy_1043_zomsbr": [0,2500,250,100,30,1.8,0.9,1,1],
@@ -146,17 +148,13 @@ window.GARRISON_ENEMY_STATS = {
     "enemy_1409_bdguad_2": [0,25000,1300,1200,30,4,0.8,3,1],
     "enemy_1191_krgrg_2": [0,7000,800,350,50,2.5,0.7,1,1],
     "enemy_1213_mtrsnp": [0,3800,300,50,0,3,0.9,1,1],
-    "enemy_1405_boomer_2": [0,5000,550,900,60,2.8,0.7,3,1],
     "enemy_1216_cansld": [0,12000,800,1200,0,4.5,0.6,4,1],
     "enemy_1431_lrmzrd": [0,15000,900,800,50,3.5,0.6,4,1],
     "enemy_1429_lrwzrd": [0,8000,400,400,50,4,0.6,4,1],
     "enemy_1403_gunsho_2": [0,5500,400,250,10,2,0.9,1,1],
-    "enemy_1431_lrmzrd_2": [0,18000,1200,800,50,3.5,0.6,4,1],
     "enemy_1428_lrsoul": [0,3500,300,100,50,3,1,1,1],
     "enemy_9040_accrit": [0,11000,1200,400,20,4.5,0.7,2,1],
-    "enemy_1429_lrwzrd_2": [0,10000,400,400,50,4,0.6,4,1],
     "enemy_1309_mhboar_2": [0,32000,700,50,0,4,0.4,2,1],
-    "enemy_10163_mnctur_2": [0,28000,1200,1600,30,4,0.8,5,1],
     "enemy_1224_dsuply": [0,7000,340,550,10,1.7,0.7,4,1],
     "enemy_1226_dklord": [0,14000,800,800,20,5,0.5,4,1],
     "enemy_1222_dpvt_2": [0,4500,400,210,30,2,1,1,1],
@@ -172,13 +170,10 @@ window.GARRISON_ENEMY_STATS = {
     "enemy_1437_dsfull": [0,14500,800,1250,15,4.5,0.5,5,1],
     "enemy_1436_dsdivi": [0,8000,190,150,35,1.6,1,2,1],
     "enemy_1437_dsfull_2": [0,16000,900,1400,20,4.5,0.5,5,1],
-    "enemy_1104_lfkght_3": [0,20000,750,700,50,2.5,0.75,3,1],
-    "enemy_1104_lfkght": [0,10000,550,700,50,2.5,0.75,3,1],
     "enemy_1225_dkmage": [0,12000,420,450,50,4,0.7,3,1],
     "enemy_1223_dmech_2": [0,8000,380,350,20,2,1,1,1],
     "enemy_1436_dsdivi_2": [0,10000,230,175,45,1.6,1,2,1],
     "enemy_1133_harchn": [0,15000,600,300,0,3,0.8,4,1],
-    "enemy_1103_wdkght_2": [0,13000,650,800,0,2.3,0.7,3,1],
     "enemy_1133_harchn_2": [0,20000,800,300,0,3,0.8,4,1],
     "enemy_1131_sbeast": [0,2700,320,100,0,2.5,1.7,2,1],
     "enemy_1360_dfello": [0,4000,100,200,20,2,0.8,1,1],
@@ -244,7 +239,7 @@ window.GARRISON_ENEMY_STATS = {
   leaders: {
     "enemy_9013_acstmk": {
       "normal": {
-        stats: [3940000,1393,1000,25,4,0.13],
+        stats: [6501000,1393,1000,25,4,0.13],
         round: 14, template: "act3autochess_h07_01",
         units: [
           ["enemy_1006_shield_2","fixed",9,14,[122807,1286,1000,0,2.6,0.975]]
@@ -252,7 +247,7 @@ window.GARRISON_ENEMY_STATS = {
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [6840000,1608,1200,30,4,0.13],
+        stats: [10773000,1608,1200,30,4,0.13],
         round: 15, template: "act3autochess_h08_01",
         units: [
           ["enemy_10027_vtsk","fixed",3,6,[478948,2186,1800,5,5,0.65]],
@@ -264,7 +259,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_9017_achunt": {
       "normal": {
-        stats: [2250000,1608,1100,60,4.5,0.52],
+        stats: [3037500,1608,1100,60,4.5,0.52],
         round: 14, template: "act3autochess_h07_02",
         units: [
           ["enemy_1430_lrrook","fixed",2,2,[1228071,0,0,30,4,0.65]]
@@ -272,7 +267,7 @@ window.GARRISON_ENEMY_STATS = {
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [5980000,1608,1100,60,4.5,0.52],
+        stats: [8073000,1608,1100,60,4.5,0.52],
         round: 15, template: "act3autochess_h08_02",
         units: [
           ["enemy_9018_actrpa","part",3,3,[39912298,1286,1100,60,4.5,0.39]],
@@ -283,7 +278,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_9021_acduml": {
       "normal": {
-        stats: [4200000,643,700,50,3,1.3],
+        stats: [6615000,643,700,50,3,1.3],
         round: 14, template: "act3autochess_h07_03",
         units: [
           ["enemy_1209_sfden_2","fixed",2,2,[221053,1501,1050,20,3,0.91]],
@@ -292,7 +287,7 @@ window.GARRISON_ENEMY_STATS = {
         slots: {"NF":[22,22],"N":[22,22]}
       },
       "hidden": {
-        stats: [7220000,643,700,50,3,1.3],
+        stats: [14079000,643,700,50,3,1.3],
         round: 15, template: "act3autochess_h08_03",
         units: [
           ["enemy_9022_acdumm","part",1,1,[1357018,257,700,50,5,1.3]],
@@ -305,7 +300,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_1521_dslily": {
       "normal": {
-        stats: [4370000,815,500,50,3.5,0.13],
+        stats: [6555000,815,500,50,3.5,0.13],
         round: 14, template: "act3autochess_h07_04",
         units: [
           ["enemy_1438_dspred","fixed",5,10,[162105,2251,660,45,3,1.3]]
@@ -315,7 +310,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_9032_aclionk": {
       "normal": {
-        stats: [3700000,1758,1030,20,8.2,0],
+        stats: [5827500,1758,1030,20,8.2,0],
         round: 14, template: "act3autochess_h07_06",
         units: [
           ["enemy_10085_hllevi_2","fixed",2,2,[982457,0,50,30,1,0.52]]
@@ -325,7 +320,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_9033_acdeer": {
       "normal": {
-        stats: [4040000,1715,800,40,6,1.3],
+        stats: [6666000,1715,800,40,6,1.3],
         round: 14, template: "act3autochess_h07_07",
         units: [
           ["enemy_1067_snslime","fixed",5,8,[39912,643,0,0,1.7,1.3]],
@@ -336,7 +331,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_9029_acfnc": {
       "normal": {
-        stats: [3325000,1393,600,30,10,1.3],
+        stats: [3990000,1393,600,30,10,1.3],
         round: 14, template: "act3autochess_h07_08",
         units: [
           ["enemy_10196_ubba_2","fixed",3,6,[307018,1608,1100,15,3,0.65]]
@@ -344,7 +339,7 @@ window.GARRISON_ENEMY_STATS = {
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [5225000,1608,600,30,10,1.3],
+        stats: [8229375,1608,600,30,10,1.3],
         round: 15, template: "act3autochess_h08_04",
         units: [
           ["enemy_10196_ubba_2","fixed",3,6,[399123,1608,1100,15,3,0.65]]
@@ -354,7 +349,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_9035_acspider": {
       "normal": {
-        stats: [4150000,1072,800,30,2.5,1.3],
+        stats: [6225000,1072,800,30,2.5,1.3],
         round: 14, template: "act3autochess_h07_09",
         units: [
           ["enemy_1424_lrboom","fixed",4,4,[73684,643,100,10,4,1.3]]
@@ -362,7 +357,7 @@ window.GARRISON_ENEMY_STATS = {
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [7885000,1072,800,30,2.5,1.3],
+        stats: [10644750,1072,800,30,2.5,1.3],
         round: 15, template: "act3autochess_h08_05",
         units: [
           ["enemy_9040_accrit","fixed",3,6,[175614,2572,400,20,4.5,0.91]]
@@ -372,7 +367,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_9037_aceel": {
       "normal": {
-        stats: [2100000,1608,600,30,5,1.04],
+        stats: [3465000,1608,600,30,5,1.04],
         round: 14, template: "act3autochess_h07_10",
         units: [
           ["enemy_1435_dsflys","fixed",3,6,[62632,643,80,30,3.5,0.91]]
@@ -380,7 +375,7 @@ window.GARRISON_ENEMY_STATS = {
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [6175000,1608,600,30,5,1.04],
+        stats: [8196875,1608,600,30,5,1.04],
         round: 15, template: "act3autochess_h08_06",
         units: [
           ["enemy_9007_acelem","fixed",2,2,[574737,1286,200,40,1,0.65]]
@@ -390,7 +385,7 @@ window.GARRISON_ENEMY_STATS = {
     },
     "enemy_2124_dyjsfg": {
       "normal": {
-        stats: [1950000,3215,1000,10,6,0.39],
+        stats: [2486250,3215,1000,10,6,0.39],
         round: 14, template: "act3autochess_h07_11",
         units: [
           ["enemy_1299_ymkilr_2","fixed",2,4,[135088,2144,300,20,2.5,1.43]]

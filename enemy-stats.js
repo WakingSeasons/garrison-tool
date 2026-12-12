@@ -11,10 +11,9 @@
   const prts = document.getElementById('enemy-stats-prts');
   const source = document.getElementById('enemy-stats-source');
   const calculation = document.getElementById('enemy-stats-calculation');
-  const seasonData = 'https://github.com/sganggs/Stronghold-Protocol/blob/55f528e9fc4872388360ee85e13eca8594856204/data/versions/act3autochess-v3_1/';
-  const leaderSource = 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/敌方资料';
+  const leaderSource = 'https://github.com/Kengxxiao/ArknightsGameData/blob/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/excel/activity_table.json';
   const bountySource = 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/机变阶段#机变阶段·敌人轮选';
-  const clientLevels = 'https://github.com/Kengxxiao/ArknightsGameData/blob/6f63c14e27b847ef74b53b00fe51fc322b3cd7ff/zh_CN/gamedata/levels/activities/act3autochess/level_';
+  const clientLevels = 'https://github.com/Kengxxiao/ArknightsGameData/blob/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/levels/activities/act3autochess/level_';
   const spawnPreview = 'https://www.lubiao.wiki/tools/garrison-spawn-preview';
   const mainLabels = ['生命值', '攻击力', '防御力', '法术抗性', '基础攻击间隔', '移动速度'];
   const waveLabels = ['生命', '攻击', '防御', '法抗', '基础间隔', '移速'];
@@ -87,7 +86,7 @@
       );
     }
     content.replaceChildren(
-      element('p', '同盟终极模拟 · 按路标倍率换算', 'enemy-stats-caption'),
+      element('p', '同盟终极模拟 · 按路标原有倍率估算，更新后待核对', 'enemy-stats-caption'),
       section
     );
     source.href = bountySource;
@@ -101,7 +100,7 @@
       report(values, [...mainLabels, '重量等级', '漏怪扣除目标生命']),
       element('p', '实战属性会随回合、难度和敌人机制变化。', 'enemy-stats-note')
     );
-    source.href = seasonData + 'enemies.json';
+    source.href = 'https://github.com/Kengxxiao/ArknightsGameData/blob/9aeb1e8b025ba6719a299dd915161b92a989af3e/zh_CN/gamedata/levels/enemydata/enemy_database.json';
     source.textContent = '敌人基础配置 ↗';
   }
 
@@ -161,7 +160,7 @@
       externalLink('单人场配置 ↗', clientLevels + wave.template + '_s.json'),
       externalLink('双人场配置 ↗', clientLevels + wave.template + '.json')
     );
-    const caption = element('p', '属性按路标档案馆口径。数量按原关卡模板，技能与形态加成另计。', 'enemy-wave-caption');
+    const caption = element('p', '属性按路标档案馆原有倍率估算。数量按原关卡模板，技能与形态加成另计。', 'enemy-wave-caption');
     section.append(heading, caption, table, note, sources);
     return section;
   }
@@ -183,13 +182,13 @@
     const labels = ['共享生命池', ...mainLabels.slice(1), '攻速加成'];
     const values = [...wave.stats, data.terminalRounds[wave.round][2]];
     content.replaceChildren(
-      element('p', `终极模拟 · 第 ${wave.round} 回合 · 路标档案馆`, 'enemy-stats-caption'),
+      element('p', `同盟终极模拟 · 第 ${wave.round} 回合`, 'enemy-stats-caption'),
       report(values, labels),
-      element('p', '共享生命池按路标的波次配置显示，切换 1～4 人时为同一数值。', 'enemy-stats-note'),
+      element('p', '共享生命池取自 12 月 2 日终极模拟配置。其余属性按路标档案馆原有倍率估算，更新后待核对。', 'enemy-stats-note'),
       waveReport(wave)
     );
     source.href = leaderSource;
-    source.textContent = 'PRTS 领袖血量表 ↗';
+    source.textContent = '客户端领袖配置 ↗';
   }
 
   calculation.href = spawnPreview;

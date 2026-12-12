@@ -1,13 +1,13 @@
 /* 本季敌方资料：可露希尔Wiki分类与头像；本季出怪配置战力排序。 */
 window.GARRISON_ENEMIES = {
   "meta": {
-    "updated": "2026-11-16",
+    "updated": "2026-12-02",
     "season": "卫戍协议·规程 序列Ⅰ",
     "sorting": "出怪战力参考值（be）升序；不代表绝对实战难度",
     "sources": [
       {
-        "title": "本季出怪配置",
-        "url": "https://github.com/sganggs/Stronghold-Protocol/tree/master/data/versions/act3autochess-v3_1"
+        "title": "序列Ⅰ调整公告",
+        "url": "https://ak.hypergryph.com/news/6239"
       },
       {
         "title": "可露希尔 Wiki",
@@ -982,13 +982,6 @@ window.GARRISON_ENEMIES = {
       "strength": 10900,
       "rank": "NORMAL"
     },
-    "enemy_1405_boomer_2": {
-      "id": "enemy_1405_boomer_2",
-      "name": "无畏掷弹兵",
-      "image": "assets/enemies/enemy_1405_boomer_2.webp",
-      "strength": 42520,
-      "rank": "NORMAL"
-    },
     "enemy_1216_cansld": {
       "id": "enemy_1216_cansld",
       "name": "寻路者阵地破坏者",
@@ -1017,13 +1010,6 @@ window.GARRISON_ENEMIES = {
       "strength": 33120,
       "rank": "NORMAL"
     },
-    "enemy_1431_lrmzrd_2": {
-      "id": "enemy_1431_lrmzrd_2",
-      "name": "粹影魂灵法骸",
-      "image": "assets/enemies/enemy_1431_lrmzrd_2.webp",
-      "strength": 73750,
-      "rank": "ELITE"
-    },
     "enemy_1428_lrsoul": {
       "id": "enemy_1428_lrsoul",
       "name": "魂灵涡流",
@@ -1038,25 +1024,11 @@ window.GARRISON_ENEMIES = {
       "strength": 36520,
       "rank": "ELITE"
     },
-    "enemy_1429_lrwzrd_2": {
-      "id": "enemy_1429_lrwzrd_2",
-      "name": "棱镜魂灵残迹",
-      "image": "assets/enemies/enemy_1429_lrwzrd_2.webp",
-      "strength": 44500,
-      "rank": "ELITE"
-    },
     "enemy_1309_mhboar_2": {
       "id": "enemy_1309_mhboar_2",
       "name": "狂暴凶豕兽",
       "image": "assets/enemies/enemy_1309_mhboar_2.webp",
       "strength": 71300,
-      "rank": "ELITE"
-    },
-    "enemy_10163_mnctur_2": {
-      "id": "enemy_10163_mnctur_2",
-      "name": "神勇的帕拉杜利斯",
-      "image": "assets/enemies/enemy_10163_mnctur_2.webp",
-      "strength": 194450,
       "rank": "ELITE"
     },
     "enemy_1224_dsuply": {
@@ -1164,20 +1136,6 @@ window.GARRISON_ENEMIES = {
       "strength": 41267,
       "rank": "NORMAL"
     },
-    "enemy_1104_lfkght_3": {
-      "id": "enemy_1104_lfkght_3",
-      "name": "“左手”泰特斯·白杨",
-      "image": "assets/enemies/enemy_1104_lfkght_3.webp",
-      "strength": 74286,
-      "rank": "ELITE"
-    },
-    "enemy_1104_lfkght": {
-      "id": "enemy_1104_lfkght",
-      "name": "锋盔骑士团学徒",
-      "image": "assets/enemies/enemy_1104_lfkght.webp",
-      "strength": 37500,
-      "rank": "ELITE"
-    },
     "enemy_1225_dkmage": {
       "id": "enemy_1225_dkmage",
       "name": "萨卡兹子裔链术师",
@@ -1204,13 +1162,6 @@ window.GARRISON_ENEMIES = {
       "name": "变异巨岩蛛",
       "image": "assets/enemies/enemy_1133_harchn.webp",
       "strength": 37800,
-      "rank": "ELITE"
-    },
-    "enemy_1103_wdkght_2": {
-      "id": "enemy_1103_wdkght_2",
-      "name": "沸血骑士团精锐",
-      "image": "assets/enemies/enemy_1103_wdkght_2.webp",
-      "strength": 56515,
       "rank": "ELITE"
     },
     "enemy_1133_harchn_2": {
@@ -1338,6 +1289,13 @@ window.GARRISON_ENEMIES = {
       "image": "assets/enemies/enemy_2124_dyjsfg.webp",
       "strength": 721060,
       "rank": "BOSS"
+    },
+    "enemy_1401_pogpro_2": {
+      "id": "enemy_1401_pogpro_2",
+      "name": "联合政府军犬pro",
+      "image": "assets/enemies/enemy_1401_pogpro_2.webp",
+      "strength": 5760,
+      "rank": "NORMAL"
     }
   },
   "groups": {
@@ -1524,16 +1482,13 @@ window.GARRISON_ENEMIES = {
         "enemy_1213_mtrsnp",
         "enemy_1216_cansld",
         "enemy_1409_bdguad_2",
-        "enemy_1405_boomer_2",
+        "enemy_1401_pogpro_2",
         "enemy_1403_gunsho_2",
         "enemy_1431_lrmzrd",
         "enemy_1428_lrsoul",
         "enemy_1429_lrwzrd",
-        "enemy_1431_lrmzrd_2",
-        "enemy_1429_lrwzrd_2",
         "enemy_9040_accrit",
-        "enemy_1309_mhboar_2",
-        "enemy_10163_mnctur_2"
+        "enemy_1309_mhboar_2"
       ]
     },
     "复苏": {
@@ -1559,9 +1514,6 @@ window.GARRISON_ENEMIES = {
         "enemy_1437_dsfull_2",
         "enemy_1433_dsbasi_2",
         "enemy_1436_dsdivi_2",
-        "enemy_1104_lfkght_3",
-        "enemy_1104_lfkght",
-        "enemy_1103_wdkght_2",
         "enemy_1133_harchn",
         "enemy_1131_sbeast",
         "enemy_1132_sarchn",
