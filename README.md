@@ -4,7 +4,7 @@
 
 《明日方舟》**卫戍协议·规程**的非官方玩家工具，由 [WakingSeasons](https://github.com/WakingSeasons) 制作和维护。支持电脑与手机浏览器，无需登录。
 
-[打开在线工具](https://wakingseasons.github.io/garrison-tool/) · [本次更新：v1.7.0](docs/releases/v1.7.0.md) · [完整更新记录](CHANGELOG.md) · [反馈问题](https://github.com/WakingSeasons/garrison-tool/issues)
+[打开在线工具](https://wakingseasons.github.io/garrison-tool/) · [本次更新：v1.7.1](docs/releases/v1.7.1.md) · [完整更新记录](CHANGELOG.md) · [反馈问题](https://github.com/WakingSeasons/garrison-tool/issues)
 
 ## 能做什么
 
@@ -32,7 +32,7 @@
 
 ### 集中查资料
 
-- **敌方资料**：10 名 Boss、九类特训敌人、173 种特训候选。各分类顶部收录同盟终极模拟实战记录中的悬赏，按第 3、9、11 回合分组，点击查看奖励和对应战斗的属性。Boss 共享生命池取自 12 月 2 日客户端配置，其他波次属性仍按路标档案馆原有倍率估算。飞行敌人和飞行悬赏可按回合看路线，铳、鳍、矩兽可查同盟全场巡逻路线。敌人名称可跳转 PRTS。
+- **敌方资料**：10 名 Boss、九类特训敌人、173 种特训候选。各分类顶部收录同盟终极模拟实战记录中的悬赏，按第 3、9、11 回合分组，点击查看奖励和对应战斗的属性。Boss 共享生命池取自 12 月 2 日客户端配置，悬赏和领袖波次按关卡属性及[社区实战倍率](https://github.com/sganggs/Stronghold-Protocol/blob/8c3c6696019b86a3c2340ff0382a557762913ea2/docs/history/0.4.0.md#L8533-L8553)估算。飞行敌人和飞行悬赏可按回合看路线，铳、鳍、矩兽可查同盟全场巡逻路线。敌人名称可跳转 PRTS。
 - **盟约报告**：查触发人数和盟约效果，也可从干员或阵容上的盟约入口查看。
 - **策略报告**：按角色、策略或数值检索，提供角色名字、头像和策略效果。部分策略可展开查看倍率、层数公式、升级节点、使用次数和来源。
 - **装备一览**：按等阶查询装备和联合效果，说明转职占两个装备位置、同名装备合并等区别。

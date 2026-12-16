@@ -1,11 +1,9 @@
-/* Shared HP: V3_1_1 bossInfoDict / mode_multi_abyss (2026-12-02).
- * Other terminal stats: 路标档案馆 https://www.lubiao.wiki/tools/garrison-spawn-preview
- * 规程·序列I snapshot generated 2026-11-11 00:08 (DQTTtovG.js).
- * Base stats and movement/interval: act3autochess-v3_1 enemy records.
- * Base rows: level, HP, attack, defense, RES, base attack interval, move speed, weight, goal-life cost.
- * Boss stats: shared HP, attack, defense, RES, base attack interval, move speed.
- * Wave units: key, kind, solo-field count, pair-field count, stats and optional hit-based mechanic flag.
- * Slots and single/pair counts use the separate client level templates.
+/* V3_1_1 · mode_multi_abyss. Shared HP from bossInfoDict.
+ * Base rows: level, HP, ATK, DEF, RES, base attack interval, move speed, weight, goal-life cost.
+ * Boss rows: shared HP, ATK, DEF, RES, base attack interval, move speed.
+ * Wave rows: key, kind, solo and pair counts, stage base attributes, optional hit mechanic.
+ * Apply enemyDbRefs.overwrittenData before scaling. Do not scale the boss HP pool.
+ * Round steps from the 2.8.01 match reconstruction (Stronghold-Protocol §37.426).
  */
 window.GARRISON_ENEMY_STATS = {
   base: {
@@ -209,189 +207,203 @@ window.GARRISON_ENEMY_STATS = {
     "enemy_10085_hllevi_2": "“萨科塔昂首”",
     "enemy_1067_snslime": "冰爆源石虫",
     "enemy_1081_sotisd": "游击队盾卫",
-    "enemy_10196_ubba_2": "搏命享受者",
+    "enemy_1111_ucommd_2": "乌萨斯突击者队长",
+    "enemy_9028_acfncb": "量变之械",
+    "enemy_9027_acfnca": "冲击之械",
     "enemy_1424_lrboom": "恶尘源石虫",
     "enemy_1435_dsflys": "纤核漂游者"
   },
-  terminalRounds: {
-    // Round: [HP multiplier, ATK multiplier, attack speed bonus, move multiplier].
-    1: [1.2, 1.1, 10, 1],
-    2: [1.44, 1.21, 15, 1],
-    3: [1.44, 1.21, 15, 1.3],
-    4: [1.728, 1.331, 15, 1.3],
-    5: [2.2464, 1.331, 15, 1.3],
-    6: [2.69568, 1.4641, 15, 1.3],
-    7: [3.234816, 1.61051, 15, 1.3],
-    8: [3.8817792, 1.771561, 15, 1.3],
-    9: [4.852224, 1.771561, 15, 1.3],
-    10: [6.3078912, 1.771561, 15, 1.3],
-    11: [7.56946944, 1.9487171, 25, 1.3],
-    12: [9.840310272, 1.9487171, 25, 1.3],
-    13: [10.23392268288, 1.9487171, 30, 1.3],
-    14: [12.280707219456, 2.14358881, 30, 1.3],
-    15: [15.964919385293, 2.14358881, 30, 1.3],
+  // Dec 2 co-op terminal. No flat ASPD or movement buffs. The effect IDs
+  // behind identical factors (and hence exclusions for hit-based units) are inferred.
+  terminalRounds: (() => {
+    const hpSteps = [1.2, 1.2, 1.08, 1.2, 1.2, 1.2, 1.2, 1.08, 1.25, 1.25, 1.2, 1.2, 1.15, 1.15, 1.08];
+    const attackRounds = new Set([1, 2, 4, 6, 10, 11, 13, 14]);
+    const supplyRounds = new Set([3, 5, 7, 8, 9, 10, 12, 15]);
+    const rounds = {};
+    let hp = 1, attack = 1, hitHp = 1;
+    hpSteps.forEach((step, index) => {
+      const round = index + 1;
+      hp *= step;
+      if (attackRounds.has(round)) attack *= 1.1;
+      if (!supplyRounds.has(round)) hitHp *= step;
+      rounds[round] = { hp, attack, hitHp };
+    });
+    return rounds;
+  })(),
+  estimate(round, [hp, attack, ...rest], kind) {
+    const scale = this.terminalRounds[round];
+    const life = kind === 'leader' ? hp : Math.round(hp * (kind === 'hits' ? scale.hitHp : scale.hp));
+    return [life, Math.round(attack * scale.attack), ...rest];
   },
-  bountyBaseOverrides: {
-    // HP and ATK when the preview uses a different base from the enemy record.
-    "enemy_10067_ftsjc": [13000, 800],
-    "enemy_1439_dslntf": [30000, 500],
+  notes: {
+    enemy_1409_bdguad_2: '直击爆破弹的技能周期为 15 秒，直击倍率为 40%。',
+    enemy_1225_dkmage: '链式攻击每次跳跃后，伤害降至上一跳的 60%。',
+    enemy_1225_dkmage_2: '链式攻击每次跳跃后，伤害降至上一跳的 60%。',
+    enemy_1429_lrwzrd: '激光宽 0.65 格，每秒造成攻击力 20% 的法术伤害。攻击力每秒提高 20%，上限为消耗充能数 × 25%。',
+    enemy_1439_dslntf: '神经损伤按攻击力的 5% 计算。',
+    enemy_9017_achunt: '同盟模拟的攻击半径为 0.8 格。',
+    enemy_9033_acdeer: '生命低于一半时，受到的物理和法术伤害降低 30%。',
+    enemy_2124_dyjsfg: '占用 2 个阻挡数。通常受到的物理和法术伤害降低 50%，停止移动时降低 20%。',
   },
   leaders: {
     "enemy_9013_acstmk": {
       "normal": {
-        stats: [6501000,1393,1000,25,4,0.13],
+        base: [6501000,650,1000,25,4,0.1],
         round: 14, template: "act3autochess_h07_01",
         units: [
-          ["enemy_1006_shield_2","fixed",9,14,[122807,1286,1000,0,2.6,0.975]]
+          ["enemy_1006_shield_2","fixed",9,14,[10000,600,1000,0,2.6,0.75]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [10773000,1608,1200,30,4,0.13],
+        base: [10773000,750,1200,30,4,0.1],
         round: 15, template: "act3autochess_h08_01",
         units: [
-          ["enemy_10027_vtsk","fixed",3,6,[478948,2186,1800,5,5,0.65]],
-          ["enemy_9014_acstma","part",1,1,[3831581,643,400,80,6,0.65]],
-          ["enemy_9015_acstmb","part",1,1,[3991230,750,3500,10,8,0.65]]
+          ["enemy_10027_vtsk","fixed",3,6,[30000,1020,1800,5,5,0.5]],
+          ["enemy_9014_acstma","part",1,1,[240000,300,400,80,6,0.5]],
+          ["enemy_9015_acstmb","part",1,1,[250000,350,3500,10,8,0.5]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_9017_achunt": {
       "normal": {
-        stats: [3037500,1608,1100,60,4.5,0.52],
+        base: [3037500,750,1100,60,4.5,0.4],
         round: 14, template: "act3autochess_h07_02",
         units: [
-          ["enemy_1430_lrrook","fixed",2,2,[1228071,0,0,30,4,0.65]]
+          ["enemy_1430_lrrook","fixed",2,2,[60000,0,0,30,4,0.5]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [8073000,1608,1100,60,4.5,0.52],
+        base: [8073000,750,1100,60,4.5,0.4],
         round: 15, template: "act3autochess_h08_02",
         units: [
-          ["enemy_9018_actrpa","part",3,3,[39912298,1286,1100,60,4.5,0.39]],
-          ["enemy_9007_acelem","fixed",2,2,[574737,1286,200,40,1,0.65]]
+          ["enemy_9018_actrpa","part",3,3,[2500000,600,1100,60,4.5,0.3]],
+          ["enemy_9007_acelem","fixed",2,2,[36000,600,200,40,1,0.5]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_9021_acduml": {
       "normal": {
-        stats: [6615000,643,700,50,3,1.3],
+        base: [6615000,300,700,50,3,1],
         round: 14, template: "act3autochess_h07_03",
         units: [
-          ["enemy_1209_sfden_2","fixed",2,2,[221053,1501,1050,20,3,0.91]],
-          ["enemy_9023_acdums","fixed",2,2,[123,429,0,0,4,1.04],"hits"]
+          ["enemy_1209_sfden_2","fixed",2,2,[18000,700,1050,20,3,0.7]],
+          ["enemy_9023_acdums","fixed",2,2,[10,200,0,0,4,0.8],"hits"]
         ],
         slots: {"NF":[22,22],"N":[22,22]}
       },
       "hidden": {
-        stats: [14079000,643,700,50,3,1.3],
+        base: [14079000,300,700,50,3,1],
         round: 15, template: "act3autochess_h08_03",
         units: [
-          ["enemy_9022_acdumm","part",1,1,[1357018,257,700,50,5,1.3]],
-          ["enemy_9023_acdums","fixed",2,0,[160,429,0,0,4,1.04],"hits"],
-          ["enemy_9010_acpupp","fixed",2,2,[191579,2358,300,40,5,0.65]],
-          ["enemy_9023_acdums","part",0,4,[160,429,0,0,4,1.04],"hits"]
+          ["enemy_9022_acdumm","part",1,1,[85000,120,700,50,5,1]],
+          ["enemy_9023_acdums","fixed",2,0,[10,200,0,0,4,0.8],"hits"],
+          ["enemy_9010_acpupp","fixed",2,2,[12000,1100,300,40,5,0.5]],
+          ["enemy_9023_acdums","part",0,4,[10,200,0,0,4,0.8],"hits"]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_1521_dslily": {
       "normal": {
-        stats: [6555000,815,500,50,3.5,0.13],
+        base: [6555000,480,500,40,3.5,0.1],
         round: 14, template: "act3autochess_h07_04",
         units: [
-          ["enemy_1438_dspred","fixed",5,10,[162105,2251,660,45,3,1.3]]
+          ["enemy_1438_dspred","fixed",5,10,[13200,1050,660,45,3,1]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_9032_aclionk": {
       "normal": {
-        stats: [5827500,1758,1030,20,8.2,0],
+        base: [5827500,820,1030,20,8.2,0],
         round: 14, template: "act3autochess_h07_06",
         units: [
-          ["enemy_10085_hllevi_2","fixed",2,2,[982457,0,50,30,1,0.52]]
+          ["enemy_10085_hllevi_2","fixed",2,2,[80000,0,50,30,1,0.4]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_9033_acdeer": {
       "normal": {
-        stats: [6666000,1715,800,40,6,1.3],
+        base: [6666000,650,500,35,6,1],
         round: 14, template: "act3autochess_h07_07",
         units: [
-          ["enemy_1067_snslime","fixed",5,8,[39912,643,0,0,1.7,1.3]],
-          ["enemy_1081_sotisd","fixed",4,4,[184211,1501,1300,60,3.8,0.91]]
+          ["enemy_1067_snslime","fixed",5,8,[3250,300,0,0,1.7,1]],
+          ["enemy_1081_sotisd","fixed",4,4,[15000,700,1300,60,3.8,0.7]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_9029_acfnc": {
       "normal": {
-        stats: [3990000,1393,600,30,10,1.3],
+        base: [3990000,650,600,30,10,1],
         round: 14, template: "act3autochess_h07_08",
         units: [
-          ["enemy_10196_ubba_2","fixed",3,6,[307018,1608,1100,15,3,0.65]]
+          ["enemy_1111_ucommd_2","fixed",3,6,[24000,700,500,50,2.2,1.5]],
+          ["enemy_9028_acfncb","summon",null,null,[4500,570,600,30,2.5,0.4]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [8229375,1608,600,30,10,1.3],
+        base: [8229375,750,600,30,10,1],
         round: 15, template: "act3autochess_h08_04",
         units: [
-          ["enemy_10196_ubba_2","fixed",3,6,[399123,1608,1100,15,3,0.65]]
+          ["enemy_1111_ucommd_2","fixed",3,6,[24000,700,500,50,2.2,1.5]],
+          ["enemy_9028_acfncb","summon",null,null,[6000,610,600,30,2.5,0.4]],
+          ["enemy_9027_acfnca","summon",null,null,[120000,800,1400,20,1,0.2]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_9035_acspider": {
       "normal": {
-        stats: [6225000,1072,800,30,2.5,1.3],
+        base: [6225000,500,800,30,2.5,1],
         round: 14, template: "act3autochess_h07_09",
         units: [
-          ["enemy_1424_lrboom","fixed",4,4,[73684,643,100,10,4,1.3]]
+          ["enemy_1424_lrboom","fixed",4,4,[6000,300,100,10,4,1]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [10644750,1072,800,30,2.5,1.3],
+        base: [10644750,500,800,30,2.5,1],
         round: 15, template: "act3autochess_h08_05",
         units: [
-          ["enemy_9040_accrit","fixed",3,6,[175614,2572,400,20,4.5,0.91]]
+          ["enemy_9040_accrit","fixed",3,6,[11000,1200,400,20,4.5,0.7]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_9037_aceel": {
       "normal": {
-        stats: [3465000,1608,600,30,5,1.04],
+        base: [3465000,750,600,30,5,0.8],
         round: 14, template: "act3autochess_h07_10",
         units: [
-          ["enemy_1435_dsflys","fixed",3,6,[62632,643,80,30,3.5,0.91]]
+          ["enemy_1435_dsflys","fixed",3,6,[5100,300,80,30,3.5,0.7]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
       },
       "hidden": {
-        stats: [8196875,1608,600,30,5,1.04],
+        base: [8196875,750,600,30,5,0.8],
         round: 15, template: "act3autochess_h08_06",
         units: [
-          ["enemy_9007_acelem","fixed",2,2,[574737,1286,200,40,1,0.65]]
+          ["enemy_9007_acelem","fixed",2,2,[36000,600,200,40,1,0.5]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
+      },
     },
     "enemy_2124_dyjsfg": {
       "normal": {
-        stats: [2486250,3215,1000,10,6,0.39],
+        base: [2486250,655,1000,10,6,0.3],
         round: 14, template: "act3autochess_h07_11",
         units: [
-          ["enemy_1299_ymkilr_2","fixed",2,4,[135088,2144,300,20,2.5,1.43]]
+          ["enemy_1299_ymkilr_2","fixed",2,4,[11000,1000,300,20,2.5,1.1]]
         ],
         slots: {"N":[22,22],"NF":[22,22]}
-      }
-    }
+      },
+    },
   }
 };

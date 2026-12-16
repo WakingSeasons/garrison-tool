@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const context = vm.createContext({ window: {} });
 for (const file of [
   'data', 'alliances', 'strategy-data', 'equipment-data', 'research-data',
-  'filters', 'enemy-data', 'enemy-stats-data', 'workspace'
+  'filters', 'enemy-data', 'bounty-data', 'enemy-stats-data', 'workspace'
 ]) {
   vm.runInContext(fs.readFileSync(path.join(root, file + '.js'), 'utf8'), context);
 }
@@ -49,6 +49,40 @@ test('所有候选都有头像与属性，领袖的各个阶段都有共享生�
   }
   for (const id of new Set(Object.values(enemies.bosses))) {
     assert.ok(stats.leaders[id].normal);
-    for (const phase of Object.values(stats.leaders[id])) assert.ok(phase.stats[0] > 0);
+    for (const phase of Object.values(stats.leaders[id])) assert.ok(stats.estimate(phase.round, phase.base, 'leader')[0] > 0);
+  }
+});
+
+test('终极模拟按 2.8.01 实战曲线估算，基础间隔和移动速度保持关卡值', () => {
+  const hp = [1.2,1.44,1.5552,1.86624,2.239488,2.687386,3.224863,3.482852,4.353565,5.441956,6.530347,7.836416,9.011879,10.363661,11.192754];
+  const atk = [1.1,1.21,1.21,1.331,1.331,1.4641,1.4641,1.4641,1.4641,1.61051,1.771561,1.771561,1.948717,2.143589,2.143589];
+  for (let round = 1; round <= 15; round++) {
+    assert.ok(Math.abs(stats.terminalRounds[round].hp - hp[round-1]) < 1e-6);
+    assert.ok(Math.abs(stats.terminalRounds[round].attack - atk[round-1]) < 1e-6);
+  }
+  const vine = context.window.GARRISON_BOUNTIES.元素[11].find(item => item.id === 'enemy_10067_ftsjc').base;
+  assert.deepEqual(Array.from(stats.estimate(11, vine)), [84895,709,250,65,3.5,0.85,4,1]);
+  const hits = stats.leaders.enemy_9021_acduml.normal.units.find(row => row[5] === 'hits');
+  assert.equal(stats.estimate(14, hits[4], hits[5])[0], 33);
+});
+
+test('关卡覆盖优先于通用图鉴，领袖共享生命池不再乘回合倍率', () => {
+  const expected = {
+    enemy_1521_dslily: [6555000,1029,500,40,3.5,0.1],
+    enemy_9033_acdeer: [6666000,1393,500,35,6,1],
+    enemy_2124_dyjsfg: [2486250,1404,1000,10,6,0.3],
+  };
+  for (const [id, values] of Object.entries(expected)) {
+    const wave = stats.leaders[id].normal;
+    assert.deepEqual(Array.from(stats.estimate(wave.round, wave.base, 'leader')), values);
+  }
+  const cup = stats.leaders.enemy_9017_achunt.normal.units[0];
+  assert.equal(stats.estimate(14, cup[4])[0], 621820);
+  for (const wave of Object.values(stats.leaders.enemy_9029_acfnc)) {
+    const [captain, summon] = wave.units;
+    assert.deepEqual(Array.from(captain.slice(0,4)), ['enemy_1111_ucommd_2','fixed',3,6]);
+    assert.equal(stats.estimate(wave.round, captain[4])[0], wave.round === 14 ? 248728 : 268626);
+    assert.equal(summon[1], 'summon');
+    assert.equal(summon[4][0], wave.round === 14 ? 4500 : 6000);
   }
 });
